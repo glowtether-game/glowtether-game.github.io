@@ -6,7 +6,7 @@ import { LANG, makeT, $, el, baseName, safeName, saveTo, showPro, withPro, dropZ
 import { PDFDocument, degrees, StandardFonts, rgb, PDFName, PDFHexString } from './vendor/pdf-lib.esm.min.js';
 import I18N from './i18n.js';
 
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const STORE_ID = '9NHMM322PGJ5';
 const pro = makePro({ sku: 'pagestack_pro', storeId: STORE_ID, key: 'pagestack-pro', live: true });
 
@@ -44,7 +44,7 @@ const T = withPro({
 }, 'Pagestack');
 Object.assign(T, I18N); withPro(T, 'Pagestack');
 const t = makeT(T);
-const nudge = makeNudge({ app: 'Pagestack', storeId: STORE_ID, key: 'pagestack', lang: LANG, where: () => pro.where(), listed: false });
+const nudge = makeNudge({ app: 'Pagestack', storeId: STORE_ID, key: 'pagestack', lang: LANG, where: () => pro.where(), listed: true });
 $('ver').textContent = 'v' + VERSION;
 
 let docs = [];      // {file, name, bytes, count, err, lib (PDFDocument), js (pdf.js doc)}

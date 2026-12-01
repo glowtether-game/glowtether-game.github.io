@@ -6,7 +6,7 @@ import { LANG, makeT, $, el, safeName, saveTo, csvBlob, showPro, withPro, dropZo
 import { indexMbox, rawMessage, summary, parseMessage, nameOf } from './src/mbox.js';
 import I18N from './i18n.js';
 
-const VERSION = '1.0.5';
+const VERSION = '1.0.6';
 const STORE_ID = '9NLGX2T41Q8Z';
 const PAGE = 300;
 const pro = makePro({ sku: 'mailpeek_pro', storeId: STORE_ID, key: 'mailpeek-pro', live: true });
@@ -39,7 +39,7 @@ const T = withPro({
 }, 'Mailpeek');
 Object.assign(T, I18N); withPro(T, 'Mailpeek');
 const t = makeT(T);
-const nudge = makeNudge({ app: 'Mailpeek', storeId: STORE_ID, key: 'mailpeek', lang: LANG, where: () => pro.where(), listed: false });
+const nudge = makeNudge({ app: 'Mailpeek', storeId: STORE_ID, key: 'mailpeek', lang: LANG, where: () => pro.where(), listed: true });
 $('ver').textContent = 'v' + VERSION;
 
 let file = null, starts = [], sums = [], shown = [], limit = PAGE, current = -1, bodyHits = null;
