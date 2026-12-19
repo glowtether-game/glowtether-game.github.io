@@ -37,4 +37,4 @@ async function parse(list, busy, t) {
   return convs.map((c) => ({ ...c, messages: c.messages.map((m) => ({ ...m, media: m.files.map((f) => { const b = get(f.path); const kind = f.media === 'photo' ? 'image' : f.media === 'voice_message' || f.media === 'audio_file' ? 'audio' : f.media === 'video_file' || f.media === 'video_message' || f.media === 'animation' ? 'video' : mediaKind(f.name); return { name: f.name, kind, blob: async () => { if (!b) throw new Error('missing'); return b; } }; }) })) }));
 }
 
-startChatApp({ key: 'threadkeep', name: 'Threadkeep', storeId: '', sku: 'threadkeep_pro', version: VERSION, live: false, T, parse });
+startChatApp({ key: 'threadkeep', name: 'Threadkeep', storeId: '9NS7M7818C91', sku: 'threadkeep_pro', version: VERSION, live: false, T, parse });

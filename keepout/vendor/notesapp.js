@@ -11,12 +11,12 @@ export const NOTES_SHELL = {
   ja: { reading: '読み込み中… {n}', err: '問題が起きました：{m}', privacy: 'プライバシー', back: '← 別のファイルを開く' },
 };
 
-export function startNotesApp({ key, name, sku, version, live = false, T, parse, colors, imgFor, freeExport = 10 }) {
+export function startNotesApp({ key, name, sku, version, live = false, storeId = '', T, parse, colors, imgFor, freeExport = 10 }) {
   for (const l of Object.keys(NOTES_TEXT)) T[l] = { ...NOTES_TEXT[l], ...NOTES_SHELL[l], ...(T[l] || {}) };
   withPro(T, name);
   const t = makeT(T);
-  const pro = makePro({ sku, storeId: '', key: key + '-pro', live });
-  const nudge = makeNudge({ app: name, storeId: '', key, lang: LANG, where: () => pro.where(), listed: !!live });
+  const pro = makePro({ sku, storeId, key: key + '-pro', live });
+  const nudge = makeNudge({ app: name, storeId, key, lang: LANG, where: () => pro.where(), listed: !!live });
   $('ver').textContent = 'v' + version;
   let viewer = null;
   const show = (id) => { $('start').hidden = id !== 'start'; $('busy').hidden = id !== 'busy'; $('viewer').hidden = id !== 'viewer'; $('main').hidden = id === 'viewer'; $('foot').hidden = id === 'viewer'; $('backBtn').hidden = id !== 'viewer'; };

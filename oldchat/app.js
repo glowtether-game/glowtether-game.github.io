@@ -40,4 +40,4 @@ async function parse(list, busy, t) {
   return convs.map((c) => ({ ...c, messages: c.messages.map((m) => ({ ...m, media: m.files.map((f) => { const b = find(f.objectId); return { name: f.name, kind: mediaKind(f.name), blob: async () => { if (!b) throw new Error('missing'); return b; } }; }) })) }));
 }
 
-startChatApp({ key: 'oldchat', name: 'Oldchat', storeId: '', sku: 'oldchat_pro', version: VERSION, live: false, T, parse });
+startChatApp({ key: 'oldchat', name: 'Oldchat', storeId: '9NDB55HVKB5C', sku: 'oldchat_pro', version: VERSION, live: false, T, parse });

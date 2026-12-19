@@ -34,7 +34,7 @@ async function compose(mainBytes, overlayBytes) {
 }
 
 startFixer({
-  key: 'memkeep', name: 'Memkeep', sku: 'memkeep_pro', version: VERSION, live: false, freeLimit: 100, T,
+  key: 'memkeep', storeId: '9MW1KQDGKZJ5', name: 'Memkeep', sku: 'memkeep_pro', version: VERSION, live: false, freeLimit: 100, T,
   wantSide: (n) => /memories_history\.json$/i.test(n) || /-overlay\.png$/i.test(n) || /(^|\/)memories\/[^/]+\.zip$/i.test(n),
   extraOptions: [{ id: 'optOverlay', label: 'optOverlay', pro: true, checked: false }],
   analyze(entries, side, t) {

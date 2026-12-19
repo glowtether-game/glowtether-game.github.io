@@ -7,7 +7,7 @@ import { LANG, makeT, $, el, saveTo, csvBlob, showPro, withPro, dropZone } from 
 import { readTimeline, buildDays, summary, countryOf, gpx, kml } from './src/timeline.js';
 
 const VERSION = '1.0.0';
-const pro = makePro({ sku: 'placetrail_pro', storeId: '', key: 'placetrail-pro', live: false });
+const pro = makePro({ sku: 'placetrail_pro', storeId: '9PM74MRVD89Z', key: 'placetrail-pro', live: false });
 const T = withPro({
   en: {
     drop: 'Drop your Timeline.json or Google Takeout Location History here', sub: 'See where you went, day by day, on a map. Everything stays on this PC.',
@@ -35,7 +35,7 @@ const T = withPro({
   },
 }, 'Placetrail');
 const t = makeT(T);
-const nudge = makeNudge({ app: 'Placetrail', storeId: '', key: 'placetrail', lang: LANG, where: () => pro.where(), listed: false });
+const nudge = makeNudge({ app: 'Placetrail', storeId: '9PM74MRVD89Z', key: 'placetrail', lang: LANG, where: () => pro.where(), listed: false });
 $('ver').textContent = 'v' + VERSION;
 const COLORS = { walk: '#16a34a', bike: '#0d9488', car: '#2563eb', transit: '#9333ea', fly: '#ea580c', other: '#64748b' };
 const fmtT = new Intl.DateTimeFormat(LANG === 'ja' ? 'ja-JP' : undefined, { hour: '2-digit', minute: '2-digit' });

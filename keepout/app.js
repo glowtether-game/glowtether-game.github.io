@@ -37,5 +37,5 @@ async function parse(list, busy, t) {
   return notes.map((n) => ({ ...n, attachments: n.files.map((f) => { const g = find(f.path); return { name: f.path.split('/').pop(), mime: f.mime, ref: f.path, inline: /^image\//.test(f.mime), blob: async () => { if (!g) throw new Error('missing'); return g(); } }; }) }));
 }
 
-startNotesApp({ key: 'keepout', name: 'Keepout', sku: 'keepout_pro', version: VERSION, live: false, T, parse, colors: KEEP_COLORS,
+startNotesApp({ key: 'keepout', storeId: '9NLKQCDCCFKZ', name: 'Keepout', sku: 'keepout_pro', version: VERSION, live: false, T, parse, colors: KEEP_COLORS,
   imgFor: (note, src) => (src.startsWith('att:') ? note.attachments.find((a) => a.ref === src.slice(4)) || null : null) });

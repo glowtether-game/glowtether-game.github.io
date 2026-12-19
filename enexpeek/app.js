@@ -29,5 +29,5 @@ async function parse(list, busy, t) {
   return notes.map((note) => ({ ...note, attachments: note.resources.map((res) => ({ name: res.name || `${res.hash.slice(0, 8)}.${(res.mime.split('/')[1] || 'bin').replace(/[^a-z0-9]/gi, '')}`, mime: res.mime, ref: res.hash, inline: !!res.inline, blob: async () => new Blob([res.bytes], { type: res.mime }) })) }));
 }
 
-startNotesApp({ key: 'enexpeek', name: 'Enexpeek', sku: 'enexpeek_pro', version: VERSION, live: false, T, parse,
+startNotesApp({ key: 'enexpeek', storeId: '9NS2VVND3Z8S', name: 'Enexpeek', sku: 'enexpeek_pro', version: VERSION, live: false, T, parse,
   imgFor: (note, src) => (src.startsWith('res:') ? note.attachments.find((a) => a.ref === src.slice(4)) || null : null) });

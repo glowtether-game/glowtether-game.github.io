@@ -26,7 +26,7 @@ const T = {
 };
 
 startFixer({
-  key: 'backdate', name: 'Backdate', sku: 'backdate_pro', version: VERSION, live: false, freeLimit: 100, T, geoIsPro: true,
+  key: 'backdate', storeId: '9N1VBHZD6280', name: 'Backdate', sku: 'backdate_pro', version: VERSION, live: false, freeLimit: 100, T, geoIsPro: true,
   wantSide: (n) => /\.json$/i.test(n),
   analyze(entries, side, t) {
     const k = kindOf(entries.map((e) => e.path));

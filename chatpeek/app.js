@@ -88,5 +88,5 @@ const library = {
   },
 };
 
-startChatApp({ key: 'chatpeek', name: 'Chatpeek', storeId: '', sku: 'chatpeek_pro', version: VERSION, live: false, T, parse, library });
+startChatApp({ key: 'chatpeek', name: 'Chatpeek', storeId: '9P98HFFKM522', sku: 'chatpeek_pro', version: VERSION, live: false, T, parse, library });
 export { parse };

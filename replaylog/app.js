@@ -7,7 +7,7 @@ import { LANG, makeT, $, el, saveTo, csvBlob, showPro, withPro, dropZone } from 
 import { readPlays, mergePlays, stats, periodOf } from './src/spotify.js';
 
 const VERSION = '1.0.0';
-const pro = makePro({ sku: 'replaylog_pro', storeId: '', key: 'replaylog-pro', live: false });
+const pro = makePro({ sku: 'replaylog_pro', storeId: '9N33LXVRJFW0', key: 'replaylog-pro', live: false });
 const T = withPro({
   en: {
     drop: 'Drop your Spotify data zip or the Streaming History files here', sub: 'Your top songs, artists and listening hours, for all time. Everything stays on this PC.',
@@ -33,7 +33,7 @@ const T = withPro({
   },
 }, 'Replaylog');
 const t = makeT(T);
-const nudge = makeNudge({ app: 'Replaylog', storeId: '', key: 'replaylog', lang: LANG, where: () => pro.where(), listed: false });
+const nudge = makeNudge({ app: 'Replaylog', storeId: '9N33LXVRJFW0', key: 'replaylog', lang: LANG, where: () => pro.where(), listed: false });
 $('ver').textContent = 'v' + VERSION;
 const isPro = () => !pro.live() || pro.has();
 const show = (id) => { $('start').hidden = id !== 'start'; $('busy').hidden = id !== 'busy'; $('viewer').hidden = id !== 'viewer'; $('backBtn').hidden = id !== 'viewer'; if (id === 'viewer') $('main').hidden = true; else $('main').hidden = false; };
