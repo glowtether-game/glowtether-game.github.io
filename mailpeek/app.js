@@ -4,35 +4,36 @@ import { makeNudge } from './vendor/nudge.js';
 import { showMore } from './vendor/more.js';
 import { LANG, makeT, $, el, safeName, saveTo, csvBlob, showPro, withPro, dropZone } from './vendor/appkit.js';
 import { indexMbox, rawMessage, summary, parseMessage, nameOf } from './src/mbox.js';
+import { toMbox } from './src/single.js';
 import I18N from './i18n.js';
 
-const VERSION = '1.0.6';
+const VERSION = '1.1.0';
 const STORE_ID = '9NLGX2T41Q8Z';
 const PAGE = 300;
 const pro = makePro({ sku: 'mailpeek_pro', storeId: STORE_ID, key: 'mailpeek-pro', live: true });
 
 const T = withPro({
   en: {
-    drop: 'Drop an .mbox mail file here', sub: 'Read and search your mail on this PC. Nothing is uploaded.', chooseFile: 'Choose an .mbox file',
-    hint: 'From Google Takeout (Gmail), Apple Mail (Export Mailbox), Thunderbird and others. Unzip a Takeout download first.',
+    drop: 'Drop mail files here (.mbox, .msg or .eml)', sub: 'Read and search your mail on this PC. Nothing is uploaded.', chooseFile: 'Choose mail files',
+    hint: 'Opens .mbox files from Google Takeout (Gmail), Apple Mail and Thunderbird, and single Outlook mails (.msg) or .eml files, many at once. Unzip a Takeout download first.',
     tag: 'Opens files of several GB. Pictures from the internet are never loaded, so senders can\'t tell you opened a mail.',
     finding: 'Finding the messages… {p}%', reading: 'Reading the headers… {i} of {n}', searching: 'Searching the text… {i} of {n}',
     search: 'Search sender, subject…', allLabels: 'All labels', inBody: 'Search the text too', count: '{n} of {t} messages', more: 'Show more',
     selAll: 'Select all shown', expEml: 'Save as .eml', expCsv: 'List as CSV', expAtt: 'Save attachments', pick: 'Choose a message on the left.',
     from: 'From', to: 'To', cc: 'Cc', date: 'Date', noSubject: '(no subject)', saveEml: 'Save this mail (.eml)', print: 'Print or save as PDF', blocked: 'Pictures from the internet are not shown.',
-    none: 'No messages were found in this file. Is it an .mbox file?', zipNote: 'This is a ZIP file. Unzip it first (right-click › Extract All), then open the .mbox file inside.', err: 'Something went wrong: {m}', privacy: 'Privacy',
+    none: 'No messages were found in this file. Is it an .mbox, .msg or .eml file?', zipNote: 'This is a ZIP file. Unzip it first (right-click › Extract All), then open the .mbox file inside.', err: 'Something went wrong: {m}', privacy: 'Privacy',
     nothingSel: 'Select messages first (tick the boxes, or "Select all shown").', saving: 'Saving… {i} of {n}', saved: 'Saved {n} file(s).', savedAtt: 'Saved {n} attachment(s) from {m} message(s).',
     proTitle: 'Mailpeek Pro', proBody: 'Search the text of every mail, and save many mails at once: as .eml files, as a CSV list for Excel, or all their attachments in one go.',
   },
   ja: {
-    drop: 'メールのファイル（.mbox）をここにドラッグ', sub: 'この PC の中でメールを読む・探す。アップロードはしません。', chooseFile: '.mbox ファイルを選ぶ',
-    hint: 'Google Takeout（Gmail）、Apple のメール（メールボックスを書き出す）、Thunderbird などのファイルに対応。Takeout の zip は先に展開してください。',
+    drop: 'メールのファイル（.mbox・.msg・.eml）をここにドラッグ', sub: 'この PC の中でメールを読む・探す。アップロードはしません。', chooseFile: 'メールのファイルを選ぶ',
+    hint: 'Google Takeout（Gmail）・Apple のメール・Thunderbird の .mbox と、Outlook のメール（.msg）や .eml を開けます（何通でもまとめて）。Takeout の zip は先に展開してください。',
     tag: '数 GB のファイルも開けます。インターネット上の画像は読み込まないので、開いたことが送り主に伝わりません。',
     finding: 'メールを探しています… {p}%', reading: '見出しを読み込み中… {n} 件中 {i} 件', searching: '本文を検索中… {n} 件中 {i} 件',
     search: '差出人・件名で検索…', allLabels: 'すべてのラベル', inBody: '本文も検索する', count: '{t} 件中 {n} 件', more: 'もっと表示',
     selAll: '表示中をすべて選ぶ', expEml: '.eml で保存', expCsv: '一覧を CSV で', expAtt: '添付をまとめて保存', pick: '左の一覧からメールを選んでください。',
     from: '差出人', to: '宛先', cc: 'Cc', date: '日時', noSubject: '（件名なし）', saveEml: 'このメールを保存（.eml）', print: '印刷・PDF で保存', blocked: 'インターネット上の画像は表示していません。',
-    none: 'このファイルにメールが見つかりませんでした。.mbox ファイルでしょうか。', zipNote: 'これは ZIP ファイルです。先に展開（右クリック › すべて展開）してから、中の .mbox ファイルを開いてください。', err: '問題が起きました：{m}', privacy: 'プライバシー',
+    none: 'このファイルにメールが見つかりませんでした。.mbox・.msg・.eml のファイルでしょうか。', zipNote: 'これは ZIP ファイルです。先に展開（右クリック › すべて展開）してから、中の .mbox ファイルを開いてください。', err: '問題が起きました：{m}', privacy: 'プライバシー',
     nothingSel: '先にメールを選んでください（チェックを入れるか「表示中をすべて選ぶ」）。', saving: '保存中… {n} 件中 {i} 件', saved: '{n} 件のファイルを保存しました。', savedAtt: '{m} 件のメールから添付を {n} 件保存しました。',
     proTitle: 'Mailpeek Pro', proBody: 'すべてのメールの本文を検索できます。たくさんのメールをまとめて保存できます：.eml ファイル、Excel で開ける CSV の一覧、添付ファイルを一度に。',
   },
@@ -53,7 +54,7 @@ function alertBox(m) { $('msg').textContent = m; $('msg').hidden = !m; }
 
 async function open(f) {
   alertBox('');
-  if (/\.zip$/i.test(f.name)) { alertBox(t('zipNote')); return; }
+  if (/\.zip$/i.test(f.name)) { show('start'); alertBox(t('zipNote')); return; }
   file = f; sums = []; sel.clear(); current = -1; bodyHits = null;
   busy(t('finding', { p: 0 }));
   starts = await indexMbox(f, (p) => busy(t('finding', { p: Math.round(p * 100) }), p));
@@ -201,7 +202,20 @@ function alertView(text) { const v = $('view'); const p = el('p', { class: 'note
 
 // ---------- events ----------
 $('fileBtn').onclick = () => $('fileIn').click();
-$('fileIn').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) open(f).catch((err) => { show('start'); alertBox(t('err', { m: err.message || String(err) })); }); };
+// .eml and .msg files (one or many) are put together into one mbox first
+async function openAny(list) {
+  const fail = (err) => { show('start'); alertBox(t('err', { m: err.message || String(err) })); };
+  const singles = list.filter((x) => /\.(eml|msg)$/i.test(x.name));
+  if (!singles.length) { const f = list.find((x) => /\.(mbox|mbx|zip)$/i.test(x.name)) || list[0]; if (f) open(f).catch(fail); return; }
+  try {
+    busy(t('finding', { p: 0 }));
+    const MsgReader = singles.some((x) => /\.msg$/i.test(x.name)) ? (await import('./vendor/msgreader.js')).default : null;
+    const files = []; for (const f of singles) files.push({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
+    const blob = toMbox(files, MsgReader);
+    await open(new File([blob], singles.length === 1 ? singles[0].name : `${singles.length} mails`, { type: 'application/mbox' }));
+  } catch (err) { fail(err); }
+}
+$('fileIn').onchange = (e) => { const fs = [...e.target.files]; e.target.value = ''; openAny(fs); };
 let qTimer = 0;
 $('q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => { bodyHits = null; filter(); }, 200); });
 $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && $('inBody').checked) bodySearch(); });
@@ -209,7 +223,7 @@ $('label').onchange = filter;
 $('inBody').onchange = (e) => { if (e.target.checked && pro.live() && !pro.has()) { e.target.checked = false; showPro(pro, t, () => { e.target.checked = true; bodySearch(); }); return; } bodySearch(); };
 $('selAll').onchange = (e) => { for (const s of shown) e.target.checked ? sel.add(s.i) : sel.delete(s.i); drawList(); };
 $('expEml').onclick = exportEml; $('expCsv').onclick = exportCsv; $('expAtt').onclick = exportAtt;
-dropZone(async (src) => { const f = src.find((s) => /\.(mbox|mbx|zip)$/i.test(s.path)) || src[0]; if (f) open(f.file).catch((err) => { show('start'); alertBox(t('err', { m: err.message || String(err) })); }); }, filesFromDrop);
+dropZone(async (src) => openAny(src.map((x) => x.file)), filesFromDrop);
 Promise.resolve(pro.init()).catch(() => {}).finally(() => nudge.webNote());
 window.__app = { open, get sums() { return sums; }, view, pro, sel, exportCsv, exportEml, exportAtt, bodySearch };
 show('start');

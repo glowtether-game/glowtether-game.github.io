@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Mailpeek",
  "short_name": "Mailpeek",
- "description": "Open and search .mbox mail files (Google Takeout, Apple Mail, Thunderbird) on your PC. Nothing is uploaded.",
+ "description": "Open and search .mbox mail files (Google Takeout, Apple Mail, Thunderbird) and Outlook .msg or .eml mails on your PC. Nothing is uploaded.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
@@ -39,6 +39,12 @@
    "accept": {
     "application/mbox": [
      ".mbox"
+    ],
+    "message/rfc822": [
+     ".eml"
+    ],
+    "application/vnd.ms-outlook": [
+     ".msg"
     ]
    }
   }

@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Open MBOX Files on Windows (Gmail Takeout, Apple Mail) | Mailpeek</title>
-<meta name="description" content="Open and search .mbox mail files from Google Takeout (Gmail), Apple Mail or Thunderbird on your PC. Nothing is uploaded.">
+<title>Open MBOX, MSG and EML Mail Files on Windows | Mailpeek</title>
+<meta name="description" content="Open and search .mbox mail files (Gmail Takeout, Apple Mail, Thunderbird) and Outlook .msg or .eml mails on your PC, without Outlook. Nothing is uploaded.">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://glowtether-game.github.io/mailpeek/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Open MBOX Files on Windows (Gmail Takeout, Apple Mail) | Mailpeek">
-<meta property="og:description" content="Open and search .mbox mail files from Google Takeout (Gmail), Apple Mail or Thunderbird on your PC. Nothing is uploaded.">
+<meta property="og:title" content="Open MBOX, MSG and EML Mail Files on Windows | Mailpeek">
+<meta property="og:description" content="Open and search .mbox mail files (Gmail Takeout, Apple Mail, Thunderbird) and Outlook .msg or .eml mails on your PC, without Outlook. Nothing is uploaded.">
 <meta property="og:url" content="https://glowtether-game.github.io/mailpeek/">
 <meta property="og:image" content="https://glowtether-game.github.io/mailpeek/screenshots/1.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mailpeek", "description": "Open and search .mbox mail files from Google Takeout (Gmail), Apple Mail or Thunderbird on your PC. Nothing is uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, web browser", "url": "https://glowtether-game.github.io/mailpeek/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "installUrl": "https://apps.microsoft.com/detail/9NLGX2T41Q8Z?cid=web-seo"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mailpeek", "description": "Open and search .mbox mail files (Gmail Takeout, Apple Mail, Thunderbird) and Outlook .msg or .eml mails on your PC, without Outlook. Nothing is uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, web browser", "url": "https://glowtether-game.github.io/mailpeek/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "installUrl": "https://apps.microsoft.com/detail/9NLGX2T41Q8Z?cid=web-seo"}</script>
 <script>if(matchMedia('(display-mode: standalone)').matches)document.title='Mailpeek'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -60,7 +60,7 @@ main.wide{max-width:none;padding:0}
   <p class="msg" id="msg" hidden></p>
   <section id="start" class="empty">
     <div class="drop" id="drop" tabindex="0">
-      <h1 data-i18n="drop">Drop an .mbox mail file here</h1>
+      <h1 data-i18n="drop">Drop mail files here (.mbox, .msg or .eml)</h1>
       <p class="sub" data-i18n="sub">Read and search your mail on this PC. Nothing is uploaded.</p>
       <div class="row"><button class="btn primary big" id="fileBtn" data-i18n="chooseFile">Choose an .mbox file</button></div>
       <p class="small" data-i18n="hint">From Google Takeout (Gmail), Apple Mail (Export Mailbox), Thunderbird and others. Unzip a Takeout download first.</p>
@@ -88,8 +88,8 @@ main.wide{max-width:none;padding:0}
   </div>
   <div class="right"><div class="msgview" id="view"><p class="placeholder" data-i18n="pick">Choose a message on the left.</p></div></div>
 </div>
-<input type="file" id="fileIn" accept=".mbox,.mbx,application/mbox" hidden>
-<footer class="foot" id="foot"><a href="privacy.html" data-i18n="privacy">Privacy</a><span>·</span><span id="ver"></span><span>·</span><a href="vendor/LICENSE-postalmime.txt">postal-mime (MIT-0)</a><span>·</span><a href="../apps/">All apps</a></footer>
+<input type="file" id="fileIn" accept=".mbox,.mbx,.eml,.msg,application/mbox,message/rfc822" multiple hidden>
+<footer class="foot" id="foot"><a href="privacy.html" data-i18n="privacy">Privacy</a><span>·</span><span id="ver"></span><span>·</span><a href="vendor/LICENSE-postalmime.txt">postal-mime (MIT-0)</a><span>·</span><a href="vendor/LICENSE-msgreader.txt">msgreader (ISC)</a><span>·</span><a href="../apps/">All apps</a></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
