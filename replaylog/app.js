@@ -6,7 +6,7 @@ import { showMore } from './vendor/more.js';
 import { LANG, makeT, $, el, saveTo, csvBlob, showPro, withPro, dropZone } from './vendor/appkit.js';
 import { readPlays, mergePlays, stats, periodOf } from './src/spotify.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const pro = makePro({ sku: 'replaylog_pro', storeId: '9N33LXVRJFW0', key: 'replaylog-pro', live: false });
 const T = withPro({
   en: {

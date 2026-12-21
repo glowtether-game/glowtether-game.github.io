@@ -3,7 +3,7 @@ import { startChatApp, SHELL_TEXT } from './vendor/chatapp.js';
 import { mediaKind } from './vendor/chatview.js';
 import { parseTelegram } from './src/telegram.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const T = {
   en: { ...SHELL_TEXT.en,
     drop: 'Drop your Telegram export folder or result.json here', sub: 'Read and search Telegram chats with their photos and files. Everything stays on this PC.',

@@ -3,7 +3,7 @@ import { mediaKind } from './vendor/chatview.js';
 import { listTar } from './src/tar.js';
 import { parseSkype } from './src/skype.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const T = {
   en: { ...SHELL_TEXT.en,
     drop: 'Drop your Skype export here (.tar or messages.json)', sub: 'Read and search every Skype chat, with photos and files. Everything stays on this PC.',

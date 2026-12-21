@@ -2,7 +2,7 @@ import { Unzip, UnzipInflate } from './vendor/fflate.js';
 import { startNotesApp } from './vendor/notesapp.js';
 import { keepNote, isKeep, KEEP_COLORS } from './src/keep.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const T = {
   en: {
     drop: 'Drop your Google Takeout zip or the Keep folder here', sub: 'Read and search every Google Keep note, with labels, lists and pictures. Everything stays on this PC.',

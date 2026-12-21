@@ -5,7 +5,7 @@ import { openStore } from './vendor/idb.js';
 import { $, el } from './vendor/appkit.js';
 import { parseChat, chatName } from './src/whatsapp.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const FREE_SAVED = 2;
 const T = {
   en: { ...SHELL_TEXT.en,

@@ -1,6 +1,6 @@
 // Small shared helpers for the PDF / mail apps: text, elements, saving, the Pro dialog.
 
-export const LANG = ((l) => ['ja', 'de', 'fr', 'es', 'pt', 'ko'].includes(l) ? l : 'en')(((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().slice(0, 2));
+export const LANG = ((l) => (l === 'ja' ? 'ja' : 'en'))(((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().slice(0, 2));
 
 export function makeT(T) {
   const t = (k, v) => { let s = T[LANG][k] ?? T.en[k] ?? k; if (v) for (const [a, b] of Object.entries(v)) s = s.replaceAll(`{${a}}`, b); return s; };

@@ -2,7 +2,7 @@ import { unzipSync } from './vendor/fflate.js';
 import { startFixer } from './vendor/fixer.js';
 import { readHistory, plan, summarize } from './src/snap.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const T = {
   en: {
     drop: 'Drop your Snapchat “My Data” zip files or folder here', sub: 'Your Memories get their real date and place back, with captions and stickers. Everything happens on this PC.',

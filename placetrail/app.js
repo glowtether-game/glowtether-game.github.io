@@ -6,7 +6,7 @@ import { showMore } from './vendor/more.js';
 import { LANG, makeT, $, el, saveTo, csvBlob, showPro, withPro, dropZone } from './vendor/appkit.js';
 import { readTimeline, buildDays, summary, countryOf, gpx, kml } from './src/timeline.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const pro = makePro({ sku: 'placetrail_pro', storeId: '9PM74MRVD89Z', key: 'placetrail-pro', live: false });
 const T = withPro({
   en: {

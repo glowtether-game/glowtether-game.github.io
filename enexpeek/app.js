@@ -1,7 +1,7 @@
 import { startNotesApp } from './vendor/notesapp.js';
 import { parseNote, noteSplitter } from './src/enex.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const T = {
   en: {
     drop: 'Drop Evernote export files (.enex) here', sub: 'Open, read and search your Evernote notes with their pictures and files. Everything stays on this PC.',
