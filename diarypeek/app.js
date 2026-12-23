@@ -1,0 +1,18 @@
+import { startApp } from './vendor/engine.js';
+import { parse } from './src/parse.js';
+const T = {
+  en: { drop: 'Drop your Day One JSON export (.zip) here', sub: 'Read your Day One journal on Windows with photos, tags and places, search every entry, and save it as Markdown, web pages or one Word file.', hint: 'Day One: Settings › Import/Export › Export › JSON (with photos). Copy the zip to this PC.', tag: 'Every journal in the zip is read. Places are drawn without a map service.', entries: 'Entries', words: 'Words', photos: 'Photos', perYear: 'Entries per year', perMonth: 'Entries by month', tags: 'Tags', journals: 'Journals', places: 'Places', date: 'Date', journal: 'Journal', place: 'Place', weather: 'Weather', tag: 'Tags', starred: 'Starred', title: 'Title',
+    freeNote: 'Free version: read and search every entry, save one entry at a time and up to 25 places. The full version saves every entry at once as Markdown (Obsidian), web pages or one Word file.', proTitle: 'Diarypeek full version', proBody: 'Save every journal entry at once with its photos as Markdown for Obsidian, web pages or one Word file, and the whole list for Excel.' },
+  ja: { drop: 'Day One の JSON の書き出し（.zip）をここにドラッグ', sub: 'Day One の日記を Windows で写真・タグ・場所つきで読み、すべての記事を検索し、Markdown・Web ページ・1 つの Word で保存できます。', hint: 'Day One：設定 › インポート/エクスポート › エクスポート › JSON（写真つき）。zip をこの PC にコピーします。', tag: 'zip の中のすべての日記帳を読みます。場所は地図のサービスを使わずに描きます。', entries: '記事', words: '語数', photos: '写真', perYear: '年ごとの記事', perMonth: '月ごとの記事', tags: 'タグ', journals: '日記帳', places: '場所', date: '日付', journal: '日記帳', place: '場所', weather: '天気', tag: 'タグ', starred: 'お気に入り', title: 'タイトル',
+    freeNote: '無料版では、すべての記事を読んで検索し、記事を 1 つずつ、場所を 25 か所まで保存できます。完全版では、すべての記事をまとめて Markdown（Obsidian）・Web ページ・1 つの Word で保存できます。', proTitle: 'Diarypeek 完全版', proBody: 'すべての記事を写真ごとまとめて Obsidian 用の Markdown・Web ページ・1 つの Word で、一覧を Excel 用に保存できます。' },
+};
+startApp({ key: 'diarypeek', name: 'Diarypeek', version: '1.0.0', T,
+  async parse(list, { t, fmtDate }) {
+    const d = await parse(list); if (!d) return null;
+    const meta = (e) => [[t('date'), fmtDate(e.date)], [t('journal'), e.journal]].concat(e.place ? [[t('place'), e.place]] : [], e.weather ? [[t('weather'), e.weather]] : [], e.tags.length ? [[t('tag'), e.tags.join(', ')]] : [], e.starred ? [[t('starred'), '★']] : []);
+    return { title: `${d.entries.length} ${t('entries').toLowerCase()}`, sections: [
+      { kind: 'items', title: t('entries'), items: d.entries.map((e) => ({ title: e.title || fmtDate(e.date, false), sub: fmtDate(e.date, false) + (e.photos.length ? ` · 📷 ${e.photos.length}` : '') + (e.starred ? ' · ★' : ''), meta: meta(e), md: e.text, images: e.photos.filter((p) => p.data), folder: e.journal, file: (e.date ? e.date.toISOString().slice(0, 10) + ' ' : '') + e.title.slice(0, 40), e })), listCols: [[t('date'), (it) => fmtDate(it.e.date)], [t('journal'), (it) => it.e.journal], [t('title'), (it) => it.e.title], [t('place'), (it) => it.e.place], [t('tag'), (it) => it.e.tags.join(', ')], [t('words'), (it) => it.e.words]] },
+      { kind: 'overview', title: t('overview'), tiles: [[t('entries'), d.entries.length], [t('words'), d.words], [t('photos'), d.photoCount], [t('places'), d.places.length]], charts: [{ title: t('perYear'), data: d.perYear }, { title: t('perMonth'), data: d.perMonth.map(([k, v]) => [k.slice(2), v]) }], lists: [{ title: t('journals'), rows: d.journals }, { title: t('tags'), rows: d.tags }] },
+      d.places.length && { kind: 'map', title: t('places'), features: d.places.map((e) => ({ name: e.title || fmtDate(e.date, false), type: 'Point', coords: [[e.lon, e.lat]], props: { date: fmtDate(e.date), place: e.place }, desc: e.text.slice(0, 400), folder: e.journal })) },
+    ].filter(Boolean) };
+  } });

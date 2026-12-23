@@ -1,0 +1,16 @@
+import { startApp } from './vendor/engine.js';
+import { parse } from './src/parse.js';
+const T = {
+  en: { drop: 'Drop a Joplin export (.jex) here', sub: 'Open a Joplin JEX export without Joplin: read every note in its notebook with tags and attachments, search them, and save them as Markdown, web pages or Word.', hint: 'Joplin: File › Export all › JEX – Joplin Export File (or right-click a notebook › Export).', tag: 'Attachments inside the JEX file are shown and saved with their notes.', notes: 'Notes', notebooks: 'Notebooks', tags: 'Tags', atts: 'Attachments', todos: 'To-dos', perMonth: 'Notes created by month', created: 'Created', updated: 'Updated', notebook: 'Notebook', tag: 'Tags', source: 'Source', title: 'Title', done: 'Done',
+    freeNote: 'Free version: read and search every note, save one note at a time. The full version saves every note at once, in notebook folders, with attachments.', proTitle: 'Jexpeek full version', proBody: 'Save every Joplin note at once as Markdown in notebook folders (Obsidian-ready), as web pages or one Word file, and the note list for Excel.' },
+  ja: { drop: 'Joplin の書き出し（.jex）をここにドラッグ', sub: 'Joplin がなくても JEX の書き出しを開き、ノートをノートブック・タグ・添付つきで読んで検索し、Markdown・Web ページ・Word で保存できます。', hint: 'Joplin：ファイル › すべてをエクスポート › JEX（またはノートブックを右クリック › エクスポート）。', tag: 'JEX の中の添付ファイルはノートといっしょに表示・保存します。', notes: 'ノート', notebooks: 'ノートブック', tags: 'タグ', atts: '添付', todos: 'ToDo', perMonth: '月ごとの作成数', created: '作成', updated: '更新', notebook: 'ノートブック', tag: 'タグ', source: '元の URL', title: 'タイトル', done: '完了',
+    freeNote: '無料版では、すべてのノートを読んで検索し、1 つずつ保存できます。完全版では、すべてのノートを添付ごと、ノートブックのフォルダーに分けてまとめて保存できます。', proTitle: 'Jexpeek 完全版', proBody: 'Joplin のすべてのノートを、ノートブックのフォルダーに分けた Markdown（Obsidian でそのまま使えます）・Web ページ・1 つの Word でまとめて、一覧を Excel 用に保存できます。' },
+};
+startApp({ key: 'jexpeek', name: 'Jexpeek', version: '1.0.0', T,
+  async parse(list, { t, fmtDate }) {
+    const d = await parse(list); if (!d) return null;
+    return { title: `${d.notes.length} ${t('notes').toLowerCase()}`, sections: [
+      { kind: 'items', title: t('notes'), items: d.notes.map((n) => ({ title: (n.todo ? (n.done ? '☑ ' : '☐ ') : '') + n.title, sub: [n.folder, fmtDate(n.updated, false)].filter(Boolean).join(' · '), meta: [[t('notebook'), n.folder], [t('created'), fmtDate(n.created)], [t('updated'), fmtDate(n.updated)]].concat(n.tags.length ? [[t('tag'), n.tags.join(', ')]] : [], n.url ? [[t('source'), n.url]] : []), md: n.md, images: n.atts.filter((a) => a.data && /^image\//.test(a.type || '')), files: n.atts.filter((a) => a.data && !/^image\//.test(a.type || '')), folder: n.folder, file: n.title, n })), listCols: [[t('title'), (it) => it.n.title], [t('notebook'), (it) => it.n.folder], [t('tag'), (it) => it.n.tags.join(', ')], [t('created'), (it) => fmtDate(it.n.created)], [t('updated'), (it) => fmtDate(it.n.updated)]] },
+      { kind: 'overview', title: t('overview'), tiles: [[t('notes'), d.notes.length], [t('notebooks'), d.folders.length], [t('atts'), d.attCount], [t('todos'), d.todos.length]], charts: [{ title: t('perMonth'), data: d.perMonth.map(([k, v]) => [k.slice(2), v]) }], lists: [{ title: t('notebooks'), rows: d.folders }, { title: t('tags'), rows: d.tags }] },
+    ] };
+  } });

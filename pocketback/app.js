@@ -1,0 +1,18 @@
+import { startApp } from './vendor/engine.js';
+import { parse, bookmarksHtml, instapaperCsv } from './src/parse.js';
+import { toCsv } from './vendor/util.js';
+const T = {
+  en: { drop: 'Drop your Pocket export (.zip, .csv or .html) here', sub: 'Pocket has closed. Open your Pocket export, search every saved article by title, tag and site, and move it to your browser, Instapaper, Raindrop or Excel.', hint: 'The export link was in Pocket’s email (getpocket.com/export). The zip holds part_000000.csv; older exports are ril_export.html.', tag: 'Nothing is opened on the web; only the list of links is read.', saved: 'Saved links', unread: 'Unread', archived: 'Archive', tags: 'Tags', sites: 'Sites', perYear: 'Saved per year', title: 'Title', url: 'Address', added: 'Saved', tag: 'Tags', status: 'Status', site: 'Site', bm: 'Bookmarks file, folders by status (.html)', bmSub: 'Import into Chrome, Edge, Firefox, Raindrop…', bmTag: 'Bookmarks file, folders by tag (.html)', insta: 'Instapaper import (.csv)', instaSub: 'Also accepted by Omnivore-style apps',
+    freeNote: 'Free version: search everything and save up to 100 links. The full version saves every link as a bookmarks file, an Instapaper import or Excel.', proTitle: 'Pocketback full version', proBody: 'Save every Pocket link as a bookmarks file (by status or by tag), an Instapaper import file, CSV or Excel.' },
+  ja: { drop: 'Pocket の書き出し（.zip・.csv・.html）をここにドラッグ', sub: 'Pocket は終了しました。Pocket の書き出しを開き、保存した記事をタイトル・タグ・サイトで検索し、ブラウザー・Instapaper・Raindrop・Excel へ移せます。', hint: '書き出しのリンクは Pocket からのメール（getpocket.com/export）にありました。zip の中は part_000000.csv、古い書き出しは ril_export.html です。', tag: 'Web で何かを開くことはなく、リンクの一覧を読むだけです。', saved: '保存したリンク', unread: '未読', archived: 'アーカイブ', tags: 'タグ', sites: 'サイト', perYear: '年ごとの保存数', title: 'タイトル', url: 'アドレス', added: '保存日', tag: 'タグ', status: '状態', site: 'サイト', bm: 'ブックマークのファイル・状態ごとのフォルダー（.html）', bmSub: 'Chrome・Edge・Firefox・Raindrop などに取り込めます', bmTag: 'ブックマークのファイル・タグごとのフォルダー（.html）', insta: 'Instapaper の取り込み用（.csv）', instaSub: '同じ形式を受け付けるアプリでも使えます',
+    freeNote: '無料版では、すべてを検索し、リンクを 100 件まで保存できます。完全版では、すべてのリンクをブックマークのファイル・Instapaper の取り込み用・Excel で保存できます。', proTitle: 'Pocketback 完全版', proBody: 'Pocket のすべてのリンクを、ブックマークのファイル（状態ごと・タグごと）・Instapaper の取り込み用・CSV・Excel で保存できます。' },
+};
+startApp({ key: 'pocketback', name: 'Pocketback', version: '1.0.0', T,
+  async parse(list, { t }) {
+    const d = await parse(list); if (!d) return null;
+    const acts = [[t('bm'), t('bmSub'), (c) => c.save('Pocket bookmarks.html', bookmarksHtml(d.items), 'text/html'), true], [t('bmTag'), t('bmSub'), (c) => c.save('Pocket bookmarks by tag.html', bookmarksHtml(d.items, 'tag'), 'text/html'), true], [t('insta'), t('instaSub'), (c) => c.save('Pocket for Instapaper.csv', toCsv(instapaperCsv(d.items))), true]];
+    return { title: `${d.items.length} ${t('saved').toLowerCase()}`, sections: [
+      { kind: 'table', title: t('saved'), cols: [{ k: 'added', label: t('added'), time: false }, { k: 'title', label: t('title'), wrap: true }, { k: 'site', label: t('site') }, { k: 'tg', label: t('tag') }, { k: 'st', label: t('status') }, { k: 'url', label: t('url') }], rows: d.items.map((x) => ({ ...x, tg: x.tags.join(', '), st: x.status === 'unread' ? t('unread') : t('archived') })), actions: acts },
+      { kind: 'overview', title: t('overview'), tiles: [[t('saved'), d.items.length], [t('unread'), d.unread], [t('archived'), d.archived], [t('tags'), d.tags.length]], charts: [{ title: t('perYear'), data: d.perYear }], lists: [{ title: t('tags'), rows: d.tags }, { title: t('sites'), rows: d.sites }], actions: acts },
+    ] };
+  } });
