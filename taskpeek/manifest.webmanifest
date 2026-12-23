@@ -1,0 +1,55 @@
+{
+ "id": "./",
+ "name": "Taskpeek",
+ "short_name": "Taskpeek",
+ "description": "See your Google Tasks (Takeout) and Todoist CSV exports as lists again – open and done tasks, subtasks, due dates and notes – and move them as Markdown checklists, a Todoist import file or Excel. Runs on your PC; nothing is uploaded.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f6f7f9",
+ "theme_color": "#f6f7f9",
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "productivity",
+  "utilities",
+  "business"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "./",
+   "accept": {
+    "application/zip": [
+     ".zip"
+    ],
+    "application/json": [
+     ".json"
+    ],
+    "text/csv": [
+     ".csv"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ }
+}

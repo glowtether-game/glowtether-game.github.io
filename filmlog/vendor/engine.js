@@ -48,7 +48,7 @@ const CSS = `#viewer{max-width:1240px;margin:0 auto;padding:14px 16px 40px;width
 /** Bar chart (SVG). data: [[label, value]] */
 export function bars(data, title, fmt = (v) => fmtN(Math.round(v * 10) / 10), h = 170) {
   const max = Math.max(1, ...data.map((d) => d[1])), w = 640, bw = w / Math.max(1, data.length);
-  const step = data.length > 40 ? Math.ceil(data.length / 20) : data.length > 24 ? 2 : 1;
+  const step = Math.max(1, Math.ceil(data.length / 13));
   const box = el('div', { class: 'dv-chart' });
   box.innerHTML = `<svg viewBox="0 0 ${w} ${h + 22}" width="100%" role="img" aria-label="${escHtml(title)}">${data.map(([k, v], i) => { const bh = (v / max) * h; return `<rect x="${i * bw + 1}" y="${h - bh}" width="${Math.max(1, bw - 2)}" height="${bh}" rx="2" fill="var(--accent)"><title>${escHtml(k)}: ${escHtml(fmt(v))}</title></rect>${i % step === 0 ? `<text x="${i * bw + bw / 2}" y="${h + 15}" font-size="11" text-anchor="middle" fill="var(--muted)">${escHtml(String(k).slice(0, 10))}</text>` : ''}`; }).join('')}</svg>`;
   return box;
@@ -112,6 +112,7 @@ export function startApp(cfg) {
     catch (e) { console.warn(e); box.append(el('p', { class: 'msg' }, t('err', { m: e.message }))); }
   }
   const saveBtn = (items) => el('button', { class: 'btn', onclick: (e) => menuAt(e.currentTarget, items) }, t('save') + ' ▾');
+  ctx.saveBtn = saveBtn;
   const extra = (sec) => (sec.actions || []).map(([l, s, fn, needsFull]) => [l, s, needsFull ? lock(() => fn(ctx)) : () => fn(ctx), needsFull && !full()]);
 
   function renderOverview(box, sec) {

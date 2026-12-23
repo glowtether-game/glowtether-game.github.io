@@ -112,6 +112,7 @@ export function startApp(cfg) {
     catch (e) { console.warn(e); box.append(el('p', { class: 'msg' }, t('err', { m: e.message }))); }
   }
   const saveBtn = (items) => el('button', { class: 'btn', onclick: (e) => menuAt(e.currentTarget, items) }, t('save') + ' ▾');
+  ctx.saveBtn = saveBtn;
   const extra = (sec) => (sec.actions || []).map(([l, s, fn, needsFull]) => [l, s, needsFull ? lock(() => fn(ctx)) : () => fn(ctx), needsFull && !full()]);
 
   function renderOverview(box, sec) {
