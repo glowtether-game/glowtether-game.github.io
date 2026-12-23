@@ -10,10 +10,11 @@ export function readDb(SQL, bytes) {
   try {
     const q = (s) => { const r = db.exec(s); return r[0] ? r[0].values.map((v) => Object.fromEntries(r[0].columns.map((c, i) => [c, v[i]]))) : []; };
     const tables = q("select name from sqlite_master where type='table'").map((r) => r.name);
+    const has = (t, c) => q(`pragma table_info('${t}')`).some((r) => r.name === c); const col = (t, c, alias, dflt = 'NULL') => (has(t, c) ? `${c} ${alias}` : `${dflt} ${alias}`);
     if (!tables.includes('urls')) return null;
-    const visits = tables.includes('visits') ? q('select v.visit_time t, u.url, u.title, v.transition tr, v.visit_duration d from visits v join urls u on u.id = v.url order by v.visit_time desc') : [];
+    const visits = tables.includes('visits') ? q(`select v.visit_time t, u.url, u.title, v.transition tr, ${has('visits', 'visit_duration') ? 'v.visit_duration' : '0'} d from visits v join urls u on u.id = v.url order by v.visit_time desc`) : [];
     const urls = q('select url, title, visit_count n, typed_count typed, last_visit_time t from urls order by visit_count desc');
-    const dls = tables.includes('downloads') ? q('select target_path p, total_bytes b, start_time t, tab_url u, mime_type m from downloads order by start_time desc') : [];
+    const dls = tables.includes('downloads') ? q(`select ${has('downloads', 'target_path') ? 'target_path' : has('downloads', 'full_path') ? 'full_path' : "''"} p, ${has('downloads', 'total_bytes') ? 'total_bytes' : '0'} b, start_time t, ${col('downloads', 'tab_url', '', has('downloads', 'url') ? 'url' : "''").trim()} u, ${col('downloads', 'mime_type', '', "''").trim()} m from downloads order by start_time desc`) : [];
     const terms = tables.includes('keyword_search_terms') ? q('select k.term, u.last_visit_time t from keyword_search_terms k join urls u on u.id = k.url_id order by u.last_visit_time desc') : [];
     return {
       visits: visits.map((v) => ({ time: webkit(v.t), url: v.url, title: v.title || '', how: TRANS[Number(v.tr) & 0xff] || '', secs: Math.round(Number(v.d || 0) / 1e6) })),

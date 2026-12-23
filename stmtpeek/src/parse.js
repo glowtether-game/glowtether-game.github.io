@@ -30,17 +30,17 @@ export function readMt940(txt) {
   return stmts;
 }
 export function readCamt(xml) {
-  const doc = parseXml(xml); const root = all(doc).find((n) => /^(BkToCstmrStmt|BkToCstmrAcctRpt|BkToCstmrDbtCdtNtfctn)$/.test(local(n.name))); if (!root) return [];
-  const path = (n, ...ns) => { let x = n; for (const k of ns) { x = x && first(x, k); } return x; };
+  const doc = parseXml(xml); const f1 = (n, k) => (n && n.kids ? first(n, k) : null); const root = all(doc).find((n) => /^(BkToCstmrStmt|BkToCstmrAcctRpt|BkToCstmrDbtCdtNtfctn)$/.test(local(n.name))); if (!root) return [];
+  const path = (n, ...ns) => { let x = n; for (const k of ns) { x = x && f1(x, k); } return x; };
   const tx = (x) => text(x || '').trim();
   return kids(root).filter((n) => /^(Stmt|Rpt|Ntfctn)$/.test(local(n.name))).map((s) => {
-    const acct = path(s, 'Acct', 'Id'); const st = { account: tx(first(acct, 'IBAN')) || tx(first(acct, 'Id')), number: tx(first(s, 'ElctrncSeqNb')) || tx(first(s, 'Id')), open: null, close: null, currency: tx(path(s, 'Acct', 'Ccy')), tx: [] };
-    for (const b of kids(s, 'Bal')) { const cd = tx(path(b, 'Tp', 'CdOrPrtry', 'Cd')); const amtN = first(b, 'Amt'); const v = (tx(first(b, 'CdtDbtInd')) === 'DBIT' ? -1 : 1) * num(tx(amtN)); const d = tx(path(b, 'Dt', 'Dt')) || tx(path(b, 'Dt', 'DtTm')).slice(0, 10); if (/OPBD|PRCD/.test(cd) && !st.open) st.open = { date: d, amount: v }; if (/CLBD/.test(cd)) st.close = { date: d, amount: v }; st.currency ||= amtN?.attrs?.Ccy || ''; }
+    const acct = path(s, 'Acct', 'Id'); const st = { account: tx(f1(acct, 'IBAN')) || tx(f1(acct, 'Id')), number: tx(f1(s, 'ElctrncSeqNb')) || tx(f1(s, 'Id')), open: null, close: null, currency: tx(path(s, 'Acct', 'Ccy')), tx: [] };
+    for (const b of kids(s, 'Bal')) { const cd = tx(path(b, 'Tp', 'CdOrPrtry', 'Cd')); const amtN = f1(b, 'Amt'); const v = (tx(f1(b, 'CdtDbtInd')) === 'DBIT' ? -1 : 1) * num(tx(amtN)); const d = tx(path(b, 'Dt', 'Dt')) || tx(path(b, 'Dt', 'DtTm')).slice(0, 10); if (/OPBD|PRCD/.test(cd) && !st.open) st.open = { date: d, amount: v }; if (/CLBD/.test(cd)) st.close = { date: d, amount: v }; st.currency ||= amtN?.attrs?.Ccy || ''; }
     for (const e of kids(s, 'Ntry')) {
-      const amtN = first(e, 'Amt'); const sign = tx(first(e, 'CdtDbtInd')) === 'DBIT' ? -1 : 1; const rev = tx(first(e, 'RvslInd')) === 'true';
-      const dets = all(e, 'TxDtls'); const base0 = { date: tx(path(e, 'BookgDt', 'Dt')) || tx(path(e, 'BookgDt', 'DtTm')).slice(0, 10), value: tx(path(e, 'ValDt', 'Dt')) || tx(path(e, 'ValDt', 'DtTm')).slice(0, 10), currency: amtN?.attrs?.Ccy || st.currency, bankRef: tx(first(e, 'AcctSvcrRef')), type: tx(path(e, 'BkTxCd', 'Prtry', 'Cd')) || tx(path(e, 'BkTxCd', 'Domn', 'Fmly', 'SubFmlyCd')), account: st.account, extra: tx(first(e, 'AddtlNtryInf')) };
-      const one = (d, amount) => { const out = sign === -1; const party = d && (path(d, 'RltdPties', out ? 'Cdtr' : 'Dbtr') || path(d, 'RltdPties', out ? 'Cdtr' : 'Dbtr')); const nm = tx(first(party, 'Nm')) || tx(path(party, 'Pty', 'Nm')); const ib = tx(path(d, 'RltdPties', out ? 'CdtrAcct' : 'DbtrAcct', 'Id', 'IBAN')); return { ...base0, amount: (rev ? -1 : 1) * amount, name: nm, iban: ib, text: d ? all(d, 'Ustrd').map(tx).join(' ') || tx(path(d, 'RmtInf', 'Strd', 'CdtrRefInf', 'Ref')) : base0.extra, ref: d ? tx(path(d, 'Refs', 'EndToEndId')).replace(/^NOTPROVIDED$/, '') : '' }; };
-      if (dets.length > 1) for (const d of dets) st.tx.push(one(d, sign * num(tx(path(d, 'AmtDtls', 'TxAmt', 'Amt')) || tx(first(d, 'Amt')))));
+      const amtN = f1(e, 'Amt'); const sign = tx(f1(e, 'CdtDbtInd')) === 'DBIT' ? -1 : 1; const rev = tx(f1(e, 'RvslInd')) === 'true';
+      const dets = (e ? all(e, 'TxDtls') : []); const base0 = { date: tx(path(e, 'BookgDt', 'Dt')) || tx(path(e, 'BookgDt', 'DtTm')).slice(0, 10), value: tx(path(e, 'ValDt', 'Dt')) || tx(path(e, 'ValDt', 'DtTm')).slice(0, 10), currency: amtN?.attrs?.Ccy || st.currency, bankRef: tx(f1(e, 'AcctSvcrRef')), type: tx(path(e, 'BkTxCd', 'Prtry', 'Cd')) || tx(path(e, 'BkTxCd', 'Domn', 'Fmly', 'SubFmlyCd')), account: st.account, extra: tx(f1(e, 'AddtlNtryInf')) };
+      const one = (d, amount) => { const out = sign === -1; const party = d && (path(d, 'RltdPties', out ? 'Cdtr' : 'Dbtr') || path(d, 'RltdPties', out ? 'Cdtr' : 'Dbtr')); const nm = tx(f1(party, 'Nm')) || tx(path(party, 'Pty', 'Nm')); const ib = tx(path(d, 'RltdPties', out ? 'CdtrAcct' : 'DbtrAcct', 'Id', 'IBAN')); return { ...base0, amount: (rev ? -1 : 1) * amount, name: nm, iban: ib, text: d ? all(d, 'Ustrd').map(tx).join(' ') || tx(path(d, 'RmtInf', 'Strd', 'CdtrRefInf', 'Ref')) : base0.extra, ref: d ? tx(path(d, 'Refs', 'EndToEndId')).replace(/^NOTPROVIDED$/, '') : '' }; };
+      if (dets.length > 1) for (const d of dets) st.tx.push(one(d, sign * num(tx(path(d, 'AmtDtls', 'TxAmt', 'Amt')) || tx(f1(d, 'Amt')))));
       else st.tx.push(one(dets[0], sign * num(tx(amtN))));
     }
     return st;

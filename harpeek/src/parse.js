@@ -34,7 +34,7 @@ export function cleanHar(j, keep = Infinity) {
 export async function parse(list) {
   const files = await expand(list, (p) => /\.(har|json)$/i.test(p));
   const hars = [];
-  for (const { path, file } of files) { try { const j = JSON.parse(await textOf(file)); const r = readHar(j, base(path)); if (r) hars.push({ ...r, raw: j }); } catch (e) {} }
+  for (const { path, file } of files) { try { let t = (await textOf(file)).replace(/^\ufeff/, '').trim(); const jp = t.match(/^[\w.$]+\(\s*([\s\S]*?)\s*\)\s*;?$/); if (jp) t = jp[1]; const j = JSON.parse(t); const r = readHar(j, base(path)); if (r) hars.push({ ...r, raw: j }); } catch (e) {} }
   if (!hars.length) return null;
   const entries = hars.flatMap((h) => h.entries);
   const errors = entries.filter((e) => e.status >= 400 || e.status === 0);
