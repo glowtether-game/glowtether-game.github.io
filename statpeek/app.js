@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'SPSS（.sav・.zsav）や Stata（.dta）のファイルをここにドラッグ', sub: 'SPSS や Stata がなくても、そのデータファイルを開けます。すべてのケースを値ラベルつきで見て、変数ごとのまとめを確かめ、CSV や Excel で保存できます。', hint: '複数のファイルをまとめて開けます。値ラベルはコードのままでも文字でも表示できます。', tag: 'SPSS の .sav と .zsav、Stata の .dta（バージョン 8〜18）を読めます。', data: 'データ', dataL: 'ラベルつきのデータ', vars: '変数', cases: 'ケース', name: '名前', label: 'ラベル', type: '型', filled: '値あり', missing: '欠損', distinct: '種類', min: '最小', max: '最大', mean: '平均', vlabels: '値ラベル', file: 'ファイル', format: '形式', docs: 'ファイルのメモ',
     freeNote: '無料版では、すべて見られて、表を 100 行まで保存できます。完全版では、すべてのケースをコードでもラベルでも CSV・Excel で保存できます。', proTitle: 'Statpeek 完全版', proBody: 'SPSS と Stata のファイルのすべてのケースを、コードでも値ラベルでも CSV・Excel で、変数の一覧も保存できます。' },
 };
-startApp({ key: 'statpeek', name: 'Statpeek', version: '1.0.0', T,
+startApp({ key: 'statpeek', name: 'Statpeek', version: '1.0.0', storeId: '9MVFHDGQLHM4', live: false, T,
   async parse(list, { t }) {
     const ds = await parse(list); if (!ds) return null;
     const sections = [];

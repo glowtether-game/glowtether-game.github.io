@@ -6,7 +6,7 @@ const T = {
   ja: { drop: '.plist のファイル（バイナリーか XML）や .webloc・.mobileconfig をここにドラッグ', sub: 'Apple のプロパティリストを Windows で読みます。バイナリーも XML も、NSKeyedArchiver のファイルも、検索できる木の形で見て、XML や JSON に変換できます。', hint: 'plist は Mac や iPhone のバックアップ、アプリの中身、設定、.webloc のリンクなどに入っています。', tag: 'plist の中にしまわれた画像やデータも開いて保存できます。', keys: 'キー', file: 'ファイル', key: 'キー', path: 'パス', kind: '型', value: '値', format: '形式', bin: 'バイナリー', xml: 'XML', size: '大きさ', archived: 'NSKeyedArchiver（読み解いて表示）', link: '.webloc のリンク', xmlOut: 'このファイルを XML の plist で（.plist）', jsonOut: 'このファイルを JSON で（.json）', allXml: 'すべてのファイルを XML の plist で（.zip）', allJson: 'すべてのファイルを JSON で（.zip）', dataOut: 'plist の中のデータ', open: '選んだデータを開く',
     freeNote: '無料版では、すべての plist を読んで、1 ファイルずつ変換できます。完全版では、開いたすべてのファイルをまとめて変換し、すべての行を保存できます。', proTitle: 'Plistpeek 完全版', proBody: '開いたすべての plist をまとめて XML や JSON に変換し、すべてのキーを CSV・Excel で保存できます。' },
 };
-startApp({ key: 'plistpeek', name: 'Plistpeek', version: '1.0.0', T,
+startApp({ key: 'plistpeek', name: 'Plistpeek', version: '1.0.0', storeId: '9N041R2TLVNB', live: false, T,
   async parse(list, { t, fmtSize }) {
     const ps = await parse(list); if (!ps) return null;
     const stem = (p) => p.file.replace(/\.[^.]+$/, '');

@@ -11,7 +11,7 @@ const T = {
     freeNote: '無料版では、すべて読めて、本を 1 冊ずつ保存できます。完全版では、すべての本をまとめて保存（Obsidian・Notion 用の Markdown、Web ページ、Word）し、一覧を Excel 用に保存できます。',
     proTitle: 'Cliptale 完全版', proBody: 'すべての本のハイライトを Markdown・Web ページ・1 つの Word でまとめて保存し、切り抜きの一覧を Excel の表で保存できます。' },
 };
-const ctx = startApp({ key: 'cliptale', name: 'Cliptale', version: '1.0.0', T, free: { rows: 100 },
+const ctx = startApp({ key: 'cliptale', name: 'Cliptale', version: '1.0.0', storeId: '9NK2H5HN32DF', live: false, T, free: { rows: 100 },
   async parse(list, ctx) {
     const d = await parse(list); if (!d) return null; const { t } = ctx;
     const kind = (k) => t(k === 'note' ? 'notes' : 'highlights');

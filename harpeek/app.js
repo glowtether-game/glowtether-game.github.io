@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'HAR ファイル（.har）をここにドラッグ', sub: 'ブラウザーの開発者ツールで保存した HAR を開き、すべての通信の状態・大きさ・時間、遅いもの・重いもの、レスポンスの中身を見られます。サポートに送れるよう、Cookie やトークンを消した控えも作れます。', hint: 'Chrome・Edge：F12 › ネットワーク › ページを再読み込み › ⤓ HAR をエクスポート。', tag: 'HAR にはパスワードやログインの Cookie が入ることがあります。このアプリはそれをどこにも送りません。', reqs: '通信', errors: 'エラー', bytes: '受信量', secrets: '見つかった Cookie と秘密の情報', hosts: 'ホストごとの通信', kinds: '種類ごと', slow: '遅い通信（ミリ秒）', heavy: '大きい通信', all: 'すべての通信', bodies: 'レスポンスの中身', n: '#', at: '開始（ミリ秒）', method: 'メソッド', status: '状態', host: 'ホスト', path: 'パス', kind: '種類', size: '大きさ', ms: '時間（ミリ秒）', wait: '待ち（ミリ秒）', file: 'ファイル', clean: 'Cookie とトークンを消した HAR（.har）', cleanSub: 'サポートに送っても安全な控え', cleaned: 'Cookie・トークン・秘密のヘッダーを {n} 件消しました。', freeClean: '無料版のため、控えには最初の 100 件の通信だけを入れました。',
     freeNote: '無料版では、すべて見られて、表を 100 行まで、きれいにした控えを最初の 100 件まで保存できます。完全版では、レスポンスの中身を含めてすべて保存できます。', proTitle: 'Harpeek 完全版', proBody: 'どんな大きさの HAR でもきれいにした控えを保存し、すべての通信を CSV・Excel で、すべてのレスポンスの中身をまとめて保存できます。' },
 };
-startApp({ key: 'harpeek', name: 'Harpeek', version: '1.0.0', T,
+startApp({ key: 'harpeek', name: 'Harpeek', version: '1.0.0', storeId: '9PG31S3JHDJH', live: false, T,
   async parse(list, { t, fmtSize }) {
     const d = await parse(list); if (!d) return null;
     const clean = [t('clean'), t('cleanSub'), (c) => { for (const h of d.hars) { const lim = c.full() ? Infinity : 100; const r = cleanHar(h.raw, lim); c.save(h.name.replace(/\.(har|json)$/i, '') + ' (clean).har', JSON.stringify(r.har, null, 1), 'application/json'); c.toast(t('cleaned', { n: r.removed }) + (h.raw.log.entries.length > lim ? ' ' + t('freeClean') : '')); } }, false];

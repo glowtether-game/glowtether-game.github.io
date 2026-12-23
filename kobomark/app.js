@@ -7,7 +7,7 @@ const T = {
     freeNote: '無料版では、すべて読めて、本を 1 冊ずつ、表を 100 行まで保存できます。完全版では、すべての本をまとめて保存できます。', proTitle: 'Kobomark 完全版', proBody: 'Kobo のすべての本のハイライトをまとめて Markdown・Web ページ・1 つの Word で、すべてのハイライトを Excel 用の表で保存できます。' },
 };
 let SQLp = null; const sql = () => (SQLp ||= window.initSqlJs({ locateFile: (f) => 'vendor/' + f }));
-startApp({ key: 'kobomark', name: 'Kobomark', version: '1.0.0', T,
+startApp({ key: 'kobomark', name: 'Kobomark', version: '1.0.0', storeId: '9NZBD3Q05L7J', live: false, T,
   async parse(list, { t }) {
     const d = await parse(list, { sql }); if (!d) return null;
     const n = (k) => d.kinds.find(([x]) => x === k)?.[1] || 0;

@@ -7,7 +7,7 @@ const T = {
   ja: { drop: 'Pocket の書き出し（.zip・.csv・.html）をここにドラッグ', sub: 'Pocket は終了しました。Pocket の書き出しを開き、保存した記事をタイトル・タグ・サイトで検索し、ブラウザー・Instapaper・Raindrop・Excel へ移せます。', hint: '書き出しのリンクは Pocket からのメール（getpocket.com/export）にありました。zip の中は part_000000.csv、古い書き出しは ril_export.html です。', tag: 'Web で何かを開くことはなく、リンクの一覧を読むだけです。', saved: '保存したリンク', unread: '未読', archived: 'アーカイブ', tags: 'タグ', sites: 'サイト', perYear: '年ごとの保存数', title: 'タイトル', url: 'アドレス', added: '保存日', tag: 'タグ', status: '状態', site: 'サイト', bm: 'ブックマークのファイル・状態ごとのフォルダー（.html）', bmSub: 'Chrome・Edge・Firefox・Raindrop などに取り込めます', bmTag: 'ブックマークのファイル・タグごとのフォルダー（.html）', insta: 'Instapaper の取り込み用（.csv）', instaSub: '同じ形式を受け付けるアプリでも使えます',
     freeNote: '無料版では、すべてを検索し、リンクを 100 件まで保存できます。完全版では、すべてのリンクをブックマークのファイル・Instapaper の取り込み用・Excel で保存できます。', proTitle: 'Pocketback 完全版', proBody: 'Pocket のすべてのリンクを、ブックマークのファイル（状態ごと・タグごと）・Instapaper の取り込み用・CSV・Excel で保存できます。' },
 };
-startApp({ key: 'pocketback', name: 'Pocketback', version: '1.0.0', T,
+startApp({ key: 'pocketback', name: 'Pocketback', version: '1.0.0', storeId: '9P3XCK36PG09', live: false, T,
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     const acts = [[t('bm'), t('bmSub'), (c) => c.save('Pocket bookmarks.html', bookmarksHtml(d.items), 'text/html'), true], [t('bmTag'), t('bmSub'), (c) => c.save('Pocket bookmarks by tag.html', bookmarksHtml(d.items, 'tag'), 'text/html'), true], [t('insta'), t('instaSub'), (c) => c.save('Pocket for Instapaper.csv', toCsv(instapaperCsv(d.items))), true]];

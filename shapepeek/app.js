@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'シェープファイルをここにドラッグ（.shp と .dbf・.prj・.cpg、または .zip）', sub: 'GIS のソフトがなくても ESRI のシェープファイルを開き、形とすべての属性を見て、GeoJSON・KML・GPX・Excel に変換できます。', hint: 'シェープファイルのファイル（同じ名前で拡張子が違うもの）をまとめて選ぶか、入っていた zip を選びます。', tag: '形は地図のサービスを使わずに描きます。座標の変換（投影の変更）はしません。', map: '地図', attrs: '属性', layers: 'レイヤー', recs: 'レコード', shape: '形の種類', crs: '座標系', projected: '投影座標系（平面で表示。GeoJSON と CSV のみ）', geo: '経度・緯度', bbox: '範囲', enc: '文字コード', missing: '足りないファイル', none: 'なし', projNote: 'この座標は投影座標系なので平面で描いています。GPX と KML は経度・緯度が必要なため出せません。',
     freeNote: '無料版では、すべての形と属性を見て、形を 25 個まで変換し、表を 100 行まで保存できます。完全版ではすべての形を変換できます。', proTitle: 'Shapepeek 完全版', proBody: 'すべての形を GeoJSON・KML・GPX・CSV に変換し、すべての属性を CSV や Excel で保存できます。' },
 };
-startApp({ key: 'shapepeek', name: 'Shapepeek', version: '1.0.0', T,
+startApp({ key: 'shapepeek', name: 'Shapepeek', version: '1.0.0', storeId: '9N06B53SVWRR', live: false, T,
   async parse(list, { t }) {
     const ls = await parse(list); if (!ls) return null;
     const sections = [];

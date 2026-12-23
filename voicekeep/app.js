@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'Google Takeout の「Voice」をここにドラッグ（zip かフォルダー）', sub: 'Google Voice の SMS を会話の形で読み、通話と留守番電話を文字起こしつきで一覧にします。Excel 用や Web ページで保存できます。', hint: 'takeout.google.com ›「Voice」だけを選ぶ › エクスポート。zip のままでも、展開したフォルダーでも開けます。', tag: '留守番電話の音声は Takeout のフォルダーに残ります。ここには文字起こしを表示します。', texts: 'SMS', calls: '通話', vm: '留守番電話', talk: '通話の分数', perMonth: '月ごとの SMS と通話', kinds: '通話の種類', people: 'よくやり取りした相手', kind: '種類', who: '相手', number: '番号', when: '日時', secs: '長さ（秒）', transcript: '文字起こし',
     freeNote: '無料版では、すべての会話と通話を読み、会話を 1 つずつ、表を 100 行まで保存できます。完全版ではすべてをまとめて保存できます。', proTitle: 'Voicekeep 完全版', proBody: 'すべての会話をまとめて Web ページで、すべての SMS を CSV で、通話の記録と留守番電話の文字起こしを Excel 用に保存できます。' },
 };
-startApp({ key: 'voicekeep', name: 'Voicekeep', version: '1.0.0', T,
+startApp({ key: 'voicekeep', name: 'Voicekeep', version: '1.0.0', storeId: '9NMDXD2TCPB8', live: false, T,
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     const cols = [{ k: 'when', label: t('when'), time: true }, { k: 'kind', label: t('kind') }, { k: 'who', label: t('who') }, { k: 'number', label: t('number') }, { k: 'seconds', label: t('secs'), num: true }, { k: 'transcript', label: t('transcript'), wrap: true }];

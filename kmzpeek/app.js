@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'KML・KMZ のファイルをここにドラッグ', sub: 'Google Earth・Google マイマップ・GPS アプリの KML と KMZ を開き、すべての地点・線・範囲を詳細つきで見て、GPX・GeoJSON・Excel に変換できます。', hint: 'マイマップ：⋮ › KML/KMZ にエクスポート。Google Earth：フォルダーを右クリック › 名前を付けて場所を保存。', tag: '長さと面積はこの PC の中で計算します。KMZ の中の画像も一覧にします。', feats: '地点', map: '地図', all: 'すべての地点', files: 'KMZ の中の画像', kinds: '種類', folders: 'フォルダー', totalKm: '線の長さ（km）', name: '名前', type: '種類', folder: 'フォルダー', lat: '緯度', lon: '経度', pts: '点の数', len: '長さ（km）', area: '面積（km²）', desc: '説明',
     freeNote: '無料版では、すべてを見て、地点を 25 か所まで変換し、表を 100 行まで保存できます。完全版ではすべての地点を変換できます。', proTitle: 'Kmzpeek 完全版', proBody: 'すべての地点・線・範囲を GPX・GeoJSON・KML・CSV に変換し、表全体を Excel 用に、KMZ の中の画像もすべて保存できます。' },
 };
-startApp({ key: 'kmzpeek', name: 'Kmzpeek', version: '1.0.0', T,
+startApp({ key: 'kmzpeek', name: 'Kmzpeek', version: '1.0.0', storeId: '9NWN8FK1N7NW', live: false, T,
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     const rows = d.feats.map((f) => ({ name: f.name, type: f.type, folder: f.folder, lat: f.coords[0][1], lon: f.coords[0][0], pts: f.coords.length, len: f.props.km ?? '', area: f.props.km2 ?? '', desc: f.desc }));

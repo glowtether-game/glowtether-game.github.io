@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'Reddit のデータの書き出し（.zip）をここにドラッグ', sub: 'Reddit の投稿・コメント・メッセージ・チャットを読み、どこで時間を使ったかを見て、検索できる控えを残します。', hint: 'reddit.com/settings/data-request › データをリクエスト。準備ができると、ダウンロードのリンクがメッセージで届きます。', tag: '書き出しに入っている IP アドレスは、表示も保存もしません。', posts: '投稿', comments: 'コメント', msgs: 'メッセージ', saved: '保存済み', subs: 'コミュニティ', votes: '投票', up: '高評価', down: '低評価', perMonth: '月ごとの投稿とコメント', topSubs: 'よく書き込むコミュニティ', when: '日時', community: 'コミュニティ', text: '本文', link: 'リンク', kind: '種類', joined: '参加しているコミュニティ',
     freeNote: '無料版では、すべてを読んで検索し、投稿やチャットを 1 つずつ、表を 100 行まで保存できます。完全版ではすべてをまとめて保存できます。', proTitle: 'Redditkeep 完全版', proBody: 'すべての投稿をまとめて Markdown や Web ページで、すべてのコメントと保存したリンクを Excel 用に、すべてのメッセージとチャットも保存できます。' },
 };
-startApp({ key: 'redditkeep', name: 'Redditkeep', version: '1.0.0', T,
+startApp({ key: 'redditkeep', name: 'Redditkeep', version: '1.0.0', storeId: '9NKCMKZ2VKJC', live: false, T,
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     return { title: `${d.posts.length} ${t('posts').toLowerCase()} · ${d.comments.length} ${t('comments').toLowerCase()}`, sections: [

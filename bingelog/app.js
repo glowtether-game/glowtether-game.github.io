@@ -8,7 +8,7 @@ const T = {
     freeNote: '無料版では、すべてのグラフと一覧を見られ、一度に 100 件まで保存できます。完全版では、すべての視聴を CSV や Excel のブックで保存できます。',
     proTitle: 'Bingelog 完全版', proBody: 'すべての視聴を、分・作品・プロフィール・機器つきで CSV や Excel のブックに保存できます。' },
 };
-startApp({ key: 'bingelog', name: 'Bingelog', version: '1.0.0', T, free: { rows: 100 },
+startApp({ key: 'bingelog', name: 'Bingelog', version: '1.0.0', storeId: '9PLJJ450SVPM', live: false, T, free: { rows: 100 },
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null; const h = (v) => Math.round(v * 10) / 10;
     return { title: `${d.views.length} ${t('views').toLowerCase()}`, sections: [

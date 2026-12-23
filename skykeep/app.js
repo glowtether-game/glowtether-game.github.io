@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'Bluesky のリポジトリのファイル（repo.car）をここにドラッグ', sub: 'Bluesky の「データをエクスポート」で得た repo.car を開き、すべての投稿・返信・いいね・リポスト・フォローを読めます。Markdown・Web ページ・表で保存できます。', hint: 'Bluesky：設定 › アカウント › データをエクスポート › CAR ファイルをダウンロード。', tag: '画像は repo.car に入っていないため、画像ごとに説明文と ID を表示します。', posts: '投稿', replies: '返信', likes: 'いいね', reposts: 'リポスト', follows: 'フォロー', blocks: 'ブロック', images: '画像つき', perMonth: '月ごとの投稿', tags: 'ハッシュタグ', langs: '言語', when: '日時', text: '本文', link: 'リンク', account: 'アカウント（DID）', liked: 'いいねした投稿', kind: '種類', alt: '画像の説明',
     freeNote: '無料版では、すべてを読んで検索し、投稿を 1 つずつ、表を 100 行まで保存できます。完全版ではすべてをまとめて保存できます。', proTitle: 'Skykeep 完全版', proBody: 'Bluesky のすべての投稿をまとめて Markdown や Web ページで、すべての投稿・いいね・リポスト・フォローを Excel 用の表で保存できます。' },
 };
-startApp({ key: 'skykeep', name: 'Skykeep', version: '1.0.0', T,
+startApp({ key: 'skykeep', name: 'Skykeep', version: '1.0.0', storeId: '9NW6LXZZGPQG', live: false, T,
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     const stamp = (x) => (x ? x.toISOString().slice(0, 16).replace('T', ' ') : '');

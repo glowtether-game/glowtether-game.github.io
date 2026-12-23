@@ -7,7 +7,7 @@ const T = {
   ja: { drop: 'LinkedIn のデータの書き出し（.zip）をここにドラッグ', sub: 'LinkedIn のつながり・メッセージ・投稿・職歴をデータの書き出しから見て、連絡先を Outlook や Google コンタクト用に保存できます。', hint: 'LinkedIn：ミー › 設定とプライバシー › データプライバシー › データのコピーを取得。大きいアーカイブか必要な項目を選び、zip をダウンロードします。', tag: 'メールアドレスは、公開を許可したつながりの分だけ入っています。', conns: 'つながり', msgs: 'メッセージ', posts: '投稿', jobs: '職歴', perYear: '年ごとの新しいつながり', companies: 'つながりの多い会社', titles: '多い役職', withEmail: 'メールあり', name: '名前', company: '会社', position: '役職', email: 'メール', on: 'つながった日', from: '開始', to: '終了', where: '場所', text: '本文', link: 'リンク', outlook: 'Outlook・Google 用の連絡先（.csv）', outlookSub: '名前・会社・役職・メール',
     freeNote: '無料版では、すべてを読んで検索し、会話を 1 つずつ、表を 100 行まで保存できます。完全版では、連絡先のファイルを含めてすべて保存できます。', proTitle: 'Workkeep 完全版', proBody: 'すべてのつながりを Outlook・Google コンタクト用の連絡先ファイルで、すべての会話・投稿・表をまとめて保存できます。' },
 };
-startApp({ key: 'workkeep', name: 'Workkeep', version: '1.0.0', T,
+startApp({ key: 'workkeep', name: 'Workkeep', version: '1.0.0', storeId: '9P2R0WRQXFDH', live: false, T,
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     const outlook = [t('outlook'), t('outlookSub'), (c) => c.save('LinkedIn contacts.csv', toCsv(contactsCsv(d.connections))), true];

@@ -9,7 +9,7 @@ const T = {
     freeNote: '無料版では、すべての集計と一覧を見られ、一度に 100 冊まで保存できます。完全版では、書棚全体、Excel のブック、Goodreads 形式の取り込みファイルを保存できます。',
     proTitle: 'Shelflog 完全版', proBody: '書棚全体を CSV や Excel のブックで、レビューをまとめて、別のサイトへ移すための Goodreads 形式のファイルを保存できます。' },
 };
-startApp({ key: 'shelflog', name: 'Shelflog', version: '1.0.0', T, free: { rows: 100 },
+startApp({ key: 'shelflog', name: 'Shelflog', version: '1.0.0', storeId: '9P11BW3RP2B2', live: false, T, free: { rows: 100 },
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     const st = { read: t('read'), reading: t('reading'), 'to-read': t('toread'), dnf: 'DNF' };

@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'WordPress の書き出し（.xml）か Blogger の書き出し（feed.atom）をここにドラッグ', sub: 'WordPress や Blogger の書き出しをオフラインで読みます。すべての投稿と固定ページをカテゴリー・タグ・コメントつきで見て、Hugo・Jekyll・Astro・Obsidian 用の front matter つき Markdown で保存できます。', hint: 'WordPress：ツール › エクスポート › すべてのコンテンツ。Blogger：設定 › コンテンツのバックアップ、または Google Takeout › Blogger。', tag: '画像は Web の元の場所のままで、アドレスを一覧にします。', posts: '投稿とページ', all: 'すべての投稿', words: '語数', comments: 'コメント', perYear: '年ごとの投稿', cats: 'カテゴリー', tags: 'タグ', statuses: '状態', atts: 'メディアファイル', title: 'タイトル', date: '日付', status: '状態', kind: '種類', cat: 'カテゴリー', tag: 'タグ', link: 'リンク', author: '書いた人', imgs: '画像', url: 'アドレス', md: 'すべての投稿を front matter つき Markdown で（.zip）', mdSub: 'Hugo・Jekyll・Astro・Eleventy・Obsidian 用', imgList: 'すべての画像のアドレスの一覧（.txt）', imgListSub: '自分の道具でダウンロードするときに',
     freeNote: '無料版では、すべての投稿を読んで検索し、1 つずつ、表を 100 行まで保存できます。完全版では、すべての投稿をまとめて front matter つき Markdown・Web ページ・1 つの Word で保存できます。', proTitle: 'Blogpeek 完全版', proBody: 'すべての投稿と固定ページをまとめて front matter つき Markdown（Hugo・Jekyll・Astro・Obsidian）・Web ページ・1 つの Word で、一覧を Excel 用に保存できます。' },
 };
-startApp({ key: 'blogpeek', name: 'Blogpeek', version: '1.0.0', T,
+startApp({ key: 'blogpeek', name: 'Blogpeek', version: '1.0.0', storeId: '9NF9V1H2QH7T', live: false, T,
   async parse(list, { t, fmtDate }) {
     const d = await parse(list); if (!d) return null;
     const name = (p) => `${p.date && !isNaN(p.date) ? p.date.toISOString().slice(0, 10) + '-' : ''}${(p.slug || p.title || p.id).replace(/[^\p{L}\p{N}-]+/gu, '-').slice(0, 60)}.md`;

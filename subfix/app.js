@@ -7,7 +7,7 @@ const T = {
     freeNote: '無料版では、すべての直しを使えて、1 ファイルずつ保存できます。完全版では、開いたすべてのファイルに同じ直しを当ててまとめて保存できます。', proTitle: 'Subfix 完全版', proBody: '開いたすべての字幕ファイルに同じ直しを当て、SRT や WebVTT でまとめて保存できます。' },
 };
 const FPS = [['', 1], ['23.976 → 25', 23.976 / 25], ['25 → 23.976', 25 / 23.976], ['24 → 25', 24 / 25], ['25 → 24', 25 / 24], ['23.976 → 24', 23.976 / 24], ['24 → 23.976', 24 / 23.976], ['29.97 → 25', 29.97 / 25], ['25 → 29.97', 25 / 29.97]];
-startApp({ key: 'subfix', name: 'Subfix', version: '1.0.0', T,
+startApp({ key: 'subfix', name: 'Subfix', version: '1.0.0', storeId: '9MVB8KNFHP6R', live: false, T,
   async parse(list, { t }) {
     const subs = await parse(list); if (!subs) return null;
     subs.sort((a, b) => b.cues.length - a.cues.length);

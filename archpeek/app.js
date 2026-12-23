@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'Safari の Web アーカイブ（.webarchive）をここにドラッグ', sub: 'Safari の .webarchive を Windows で開き、保存したページを読み、中の画像やファイルを確かめ、どのブラウザーでも開ける 1 つの普通の HTML ファイルとして保存できます。', hint: 'Mac の Safari：ファイル › 別名で保存 › Web アーカイブ。複数のアーカイブをまとめて開けます。', tag: 'アーカイブの中のスクリプトは動かしません。ページはアーカイブの中の画像とスタイルだけで表示します。', page: 'ページ', pages: 'ページ', res: '中のファイル', size: '合計の大きさ', frames: 'フレーム', kinds: 'ファイルの種類', url: '元のアドレス', one: 'このページを 1 つの HTML ファイルで（.html）', oneSub: '画像とスタイルをファイルの中に入れ、どのブラウザーでも開けます', all: 'すべてのアーカイブを HTML ファイルで（.zip）', title: 'タイトル', file: 'ファイル',
     freeNote: '無料版では、すべてのアーカイブを読み、ページやファイルを 1 つずつ保存できます。完全版では、開いたすべてのアーカイブをまとめて変換し、中のファイルもすべて保存できます。', proTitle: 'Archpeek 完全版', proBody: '開いたすべての .webarchive をまとめて 1 つずつの HTML ファイルに変換し、中の画像やファイルもすべて保存できます。' },
 };
-startApp({ key: 'archpeek', name: 'Archpeek', version: '1.0.0', T,
+startApp({ key: 'archpeek', name: 'Archpeek', version: '1.0.0', storeId: '9N005P18FWZF', live: false, T,
   async parse(list, { t, fmtSize }) {
     const as = await parse(list); if (!as) return null;
     const name = (a) => a.file.replace(/\.webarchive$/i, '') + '.html';

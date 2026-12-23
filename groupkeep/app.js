@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'GroupMe の書き出し（.zip）をここにドラッグ', sub: 'GroupMe のすべてのグループと個人チャットを会話の形で読み、よく書いた人やいいねの多いメッセージを見て、まとめて保存できます。', hint: 'Web 版 GroupMe：プロフィール › Export my data › チャットを選ぶ › Create export。準備ができたら zip をダウンロードします。', tag: '写真は GroupMe に残ります。写真のアドレスを一覧にするので、控えておけます。', chats: 'チャット', messages: 'メッセージ', perMonth: '月ごとのメッセージ', people: 'よく書いた人', liked: 'いいねの多いメッセージ', likes: 'いいね', chat: 'チャット', from: '送った人', when: '日時', text: 'メッセージ', photos: '写真のアドレス', url: 'アドレス',
     freeNote: '無料版では、すべてのチャットを読んで検索し、チャットを 1 つずつ、表を 100 行まで保存できます。完全版ではすべてをまとめて保存できます。', proTitle: 'Groupkeep 完全版', proBody: 'GroupMe のすべてのチャットをまとめて Web ページで、すべてのメッセージを CSV・Excel で、写真のアドレスの一覧も保存できます。' },
 };
-startApp({ key: 'groupkeep', name: 'Groupkeep', version: '1.0.0', T,
+startApp({ key: 'groupkeep', name: 'Groupkeep', version: '1.0.0', storeId: '9P84JDK57V8M', live: false, T,
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     const mcols = [{ k: 'time', label: t('when') }, { k: 'chat', label: t('chat') }, { k: 'from', label: t('from') }, { k: 'likes', label: t('likes'), num: true }, { k: 'text', label: t('text'), wrap: true }];

@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'Trello のボードの書き出し（.json）をここにドラッグ', sub: 'Trello のボードの JSON の書き出しを、リスト・カード・チェックリスト・コメントつきのボードとして開き直します。すべてのカードを検索し、表・Markdown・Word で保存できます。', hint: 'Trello：ボードを開く › ⋯ メニュー › 印刷、エクスポート、共有 › JSON 形式でエクスポート。表示されたページを .json で保存します。', tag: '複数のボードをまとめて開けます。', board: 'ボード', boardMd: 'ボード全体を Markdown で（.md）', boardMdSub: 'リストを見出しに、カードをチェックリストつきで', cards: 'カード', all: 'すべてのカード', archived: 'アーカイブ', list: 'リスト', title: 'カード', labels: 'ラベル', members: 'メンバー', due: '期限', done: '完了', checks: 'チェックリスト', comments: 'コメント', last: '最後の動き', link: 'リンク', overdue: '期限切れ', lists: 'リスト', people: 'メンバーごとのカード', labelsT: 'ラベルごとのカード', desc: '説明',
     freeNote: '無料版では、すべてのボードとカードを見て、カードを 1 枚ずつ、表を 100 行まで保存できます。完全版では、ボード全体を Markdown・Word・Excel で保存できます。', proTitle: 'Boardpeek 完全版', proBody: 'Trello のボード全体を、チェックリストとコメントごと Markdown・Web ページ・1 つの Word・Excel のブックで保存できます。' },
 };
-startApp({ key: 'boardpeek', name: 'Boardpeek', version: '1.0.0', T,
+startApp({ key: 'boardpeek', name: 'Boardpeek', version: '1.0.0', storeId: '9NPK2P97VFGV', live: false, T,
   async parse(list, { t, fmtDate }) {
     const boards = await parse(list); if (!boards) return null;
     const sections = [];

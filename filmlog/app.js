@@ -9,7 +9,7 @@ const T = {
     freeNote: '無料版では、すべての集計と一覧を見られ、一度に 100 本まで保存できます。完全版では、すべての保存、Excel のブック、IMDb の評価から作る Letterboxd 取り込み用のファイルが使えます。',
     proTitle: 'Filmlog 完全版', proBody: 'すべての映画・日記・レビューを CSV や Excel で保存し、IMDb の評価を Letterboxd が取り込めるファイルにできます。' },
 };
-startApp({ key: 'filmlog', name: 'Filmlog', version: '1.0.0', T, free: { rows: 100 },
+startApp({ key: 'filmlog', name: 'Filmlog', version: '1.0.0', storeId: '9NQHHR8TK8SJ', live: false, T, free: { rows: 100 },
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     return { title: `${d.films.length} ${t('films')}`, sections: [

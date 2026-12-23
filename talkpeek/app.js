@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'カカオトークのトークの書き出し（.txt か .zip）をここにドラッグ', sub: '書き出したカカオトークのトークを、日付つきの読みやすい会話にして検索し、誰がいつ話したかを見て、Web ページ・Word・CSV で保存できます。', hint: 'PC 版カカオトーク：トークを開く › ≡ › トークを保存。スマホ：トークルーム › ≡ › ⚙ › トーク内容をエクスポート › テキストのみ保存。', tag: '韓国語・英語・日本語の、PC とスマホのどちらの書き出しも読めます。', chats: 'トーク', messages: 'メッセージ', perMonth: '月ごとのメッセージ', people: 'よく書いた人', hours: '時間帯ごと', kinds: '写真・動画・ファイル',
     freeNote: '無料版では、すべてのトークを読んで検索し、1 つずつ保存できます。完全版では、すべてのトークをまとめて保存し、すべてのメッセージを Excel 用の表で保存できます。', proTitle: 'Talkpeek 完全版', proBody: 'カカオトークのすべてのトークをまとめて Web ページで、すべてのメッセージを Excel 用の表で保存できます。' },
 };
-startApp({ key: 'talkpeek', name: 'Talkpeek', version: '1.0.0', T,
+startApp({ key: 'talkpeek', name: 'Talkpeek', version: '1.0.0', storeId: '9PBWV0WTD41P', live: false, T,
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     return { title: `${d.chats.length} ${t('chats').toLowerCase()} · ${d.total} ${t('messages').toLowerCase()}`, sections: [

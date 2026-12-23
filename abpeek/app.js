@@ -7,7 +7,7 @@ const T = {
     freeNote: '無料版では、すべてのファイルを見て、開いて、1 つずつ保存できます。完全版では、アプリのフォルダーを保ったまま、すべてのファイルをまとめて zip で保存できます。', proTitle: 'Abpeek 完全版', proBody: 'Android のバックアップのすべてのファイルを、アプリのフォルダーを保った zip でまとめて保存できます。' },
 };
 let lastList = null, pwd = null;
-startApp({ key: 'abpeek', name: 'Abpeek', version: '1.0.0', T,
+startApp({ key: 'abpeek', name: 'Abpeek', version: '1.0.0', storeId: '9NPSMZ9Q2K2P', live: false, T,
   async parse(list, { t, fmtSize }) {
     if (list !== lastList) { lastList = list; pwd = null; }
     const d = await parse(list, { password: pwd }); if (!d) return null;

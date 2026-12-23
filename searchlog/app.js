@@ -9,7 +9,7 @@ const T = {
     freeNote: '無料版では、すべてのグラフと一覧を見られ、一度に 100 件まで保存できます。完全版では、すべての保存、Excel のブック、単語の回数の保存ができます。',
     proTitle: 'Searchlog 完全版', proBody: 'すべての検索とアクセスを CSV や Excel のブックで、すべての単語を回数つきで保存できます。' },
 };
-startApp({ key: 'searchlog', name: 'Searchlog', version: '1.0.0', T, free: { rows: 100 },
+startApp({ key: 'searchlog', name: 'Searchlog', version: '1.0.0', storeId: '9N5H09GNWMWC', live: false, T, free: { rows: 100 },
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     return { title: `${d.searches.length} ${t('searches').toLowerCase()}`, sections: [

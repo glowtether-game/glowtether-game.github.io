@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'Google Takeout の Fitbit のデータをここにドラッグ（zip かフォルダー）', sub: 'Google Takeout の Fitbit のファイルを、歩数・距離・カロリー・安静時心拍・睡眠の 1 日ごとの表と、すべての運動の一覧にまとめます。Excel 用に保存できます。', hint: 'takeout.google.com ›「Fitbit」を選ぶ › エクスポート。zip のままでも、展開した「Global Export Data」フォルダーでも開けます。', tag: '1 日の合計は、Fitbit の分ごとのデータからこの PC の中で計算します。', days: '日数', steps: '歩数', km: 'km', kcal: 'カロリー', rhr: '安静時心拍', sleep: '睡眠（分）', deep: '深い睡眠', rem: 'レム睡眠', workouts: '運動', date: '日付', avgSteps: '平均歩数', avgSleep: '平均睡眠（分）', best: 'いちばん歩いた日', perMonth: '月ごとの 1 日平均歩数', kinds: '運動の種類', name: '運動', min: '分', hr: '平均心拍', weight: '体重', bmi: 'BMI', when: '日時', daily: '1 日ごとの表',
     freeNote: '無料版では、すべて見られて、表を 100 行まで保存できます。完全版では、すべての日と運動を CSV や 1 つの Excel のブックで保存できます。', proTitle: 'Stridelog 完全版', proBody: 'Fitbit のデータのすべての日・運動・体重を CSV や 1 つの Excel のブックで保存できます。' },
 };
-startApp({ key: 'stridelog', name: 'Stridelog', version: '1.0.0', T,
+startApp({ key: 'stridelog', name: 'Stridelog', version: '1.0.0', storeId: '9NTWGKPR2XX4', live: false, T,
   async parse(list, { t, fmtN }) {
     const d = await parse(list); if (!d) return null;
     return { title: `${d.days.length} ${t('days').toLowerCase()}`, sections: [

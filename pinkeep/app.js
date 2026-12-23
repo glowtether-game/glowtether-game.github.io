@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'Google Takeout の「マップ（マイプレイス）」か「保存済み」をここにドラッグ（zip かフォルダー）', sub: 'Google マップのスター付きの場所と保存したリストを Google Takeout からリスト・国ごとに見て、GPX・Google Earth 用 KML・GeoJSON・Excel へ移せます。', hint: 'takeout.google.com ›「マップ（マイプレイス）」と「保存済み」を選ぶ › エクスポート。', tag: '保存したリストの場所は、Google マップのリンクに座標が入っているときだけ地図に出ます。', places: '場所', mapped: '座標あり', lists: 'リスト', countries: '国', all: 'すべての場所', name: '名前', list: 'リスト', address: '住所', note: 'メモ', url: 'リンク', lat: '緯度', lon: '経度', date: '保存日', map: '地図',
     freeNote: '無料版では、すべての場所とリストを見て、GPX・KML・GeoJSON は 25 か所まで、表は 100 行まで保存できます。完全版ではすべて保存できます。', proTitle: 'Pinkeep 完全版', proBody: '保存したすべての場所を、ほかの地図アプリや GPS 用に GPX・Google Earth 用 KML・GeoJSON・CSV・Excel で保存できます。' },
 };
-startApp({ key: 'pinkeep', name: 'Pinkeep', version: '1.0.0', T,
+startApp({ key: 'pinkeep', name: 'Pinkeep', version: '1.0.0', storeId: '9N0893JFRS97', live: false, T,
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     return { title: `${d.places.length} ${t('places').toLowerCase()}`, sections: [

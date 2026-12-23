@@ -9,7 +9,7 @@ const T = {
     freeNote: '無料版では、すべてのグラフと表を見られ、一度に 100 行まで保存できます。完全版では、すべての保存、Excel のブック、年ごとのレポートが使えます。',
     proTitle: 'Shoptally 完全版', proBody: 'すべての注文・商品・明細を CSV や Excel のブックで、売上・預かった税・手数料・差し引きの年ごとのレポートを保存できます。' },
 };
-startApp({ key: 'shoptally', name: 'Shoptally', version: '1.0.0', T, free: { rows: 100 },
+startApp({ key: 'shoptally', name: 'Shoptally', version: '1.0.0', storeId: '9NG45XM2WKLT', live: false, T, free: { rows: 100 },
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null; const m = (v) => fmtMoney(v, d.cur);
     return { title: `${d.totals.orders} ${t('orders').toLowerCase()}`, sections: [

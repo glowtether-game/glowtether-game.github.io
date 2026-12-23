@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'Mastodon のアーカイブ（.zip か .tar.gz）をここにドラッグ', sub: 'Mastodon のアーカイブのすべての投稿を画像つきで読み、検索し、ハッシュタグを見て、Web ページ・Markdown・表で残せます。', hint: 'Web 版 Mastodon：ユーザー設定 › インポートとエクスポート › アーカイブをリクエスト。メールが届いたらダウンロードします（週に 1 回まで）。', tag: 'どの Mastodon サーバーのアーカイブにも、同じ形式のサーバーのものにも対応しています。', posts: '投稿', replies: '返信', boosts: 'ブースト', likes: 'お気に入り', bookmarks: 'ブックマーク', media: '画像つき', perMonth: '月ごとの投稿', tags: 'よく使ったハッシュタグ', vis: '公開範囲', when: '日時', text: '本文', link: 'リンク', cw: '閲覧注意', all: 'すべての投稿', liked: 'お気に入りとブックマーク',
     freeNote: '無料版では、すべての投稿を読んで検索し、1 つずつ、表を 100 行まで保存できます。完全版では、すべての投稿を画像ごとまとめて保存できます。', proTitle: 'Tootkeep 完全版', proBody: 'すべての投稿を画像つきの Web ページや Markdown でまとめて、すべての投稿・お気に入り・ブックマークを Excel 用の表で保存できます。' },
 };
-startApp({ key: 'tootkeep', name: 'Tootkeep', version: '1.0.0', T,
+startApp({ key: 'tootkeep', name: 'Tootkeep', version: '1.0.0', storeId: '9MVK7MLG1Z1R', live: false, T,
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     const stamp = (x) => (x ? x.toISOString().slice(0, 16).replace('T', ' ') : '');

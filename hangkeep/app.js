@@ -8,7 +8,7 @@ const T = {
     freeNote: '無料版では、すべての会話を読んで検索し、1 つずつ保存できます。完全版では、すべての会話をまとめて保存し、すべてのメッセージを Excel 用の表で保存できます。',
     proTitle: 'Hangkeep 完全版', proBody: 'Google Chat とハングアウトのすべての会話をまとめて Web ページで、すべてのメッセージを Excel 用の表で保存できます。' },
 };
-startApp({ key: 'hangkeep', name: 'Hangkeep', version: '1.0.0', T,
+startApp({ key: 'hangkeep', name: 'Hangkeep', version: '1.0.0', storeId: '9MXDC858JKNM', live: false, T,
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     return { title: `${d.chats.length} ${t('chats').toLowerCase()}`, sections: [

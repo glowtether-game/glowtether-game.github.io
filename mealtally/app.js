@@ -8,7 +8,7 @@ const T = {
     freeNote: '無料版では、すべてのグラフと表を見られ、一度に 100 行まで保存できます。完全版では、すべての保存と Excel のブックが使えます。',
     proTitle: 'Mealtally 完全版', proBody: '日ごとの合計・食事・運動・体重をすべて CSV や 1 つの Excel のブックに保存できます。' },
 };
-startApp({ key: 'mealtally', name: 'Mealtally', version: '1.0.0', T, free: { rows: 100 },
+startApp({ key: 'mealtally', name: 'Mealtally', version: '1.0.0', storeId: '9N4MM0559Q33', live: false, T, free: { rows: 100 },
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null;
     return { title: `${d.days.length} ${t('days').toLowerCase()}`, sections: [

@@ -7,7 +7,7 @@ const T = {
     freeNote: '無料版では、すべて見られて、表を 100 行まで、場所を 25 か所まで保存できます。完全版では、カタログ全体の一覧とコレクションごとのファイルの一覧を保存できます。', proTitle: 'Lrcpeek 完全版', proBody: 'カタログのすべての写真を設定つきで CSV・Excel に、コレクションごとのファイルのフルパスの一覧も保存できます。' },
 };
 let SQLp = null; const sql = () => (SQLp ||= window.initSqlJs({ locateFile: (f) => 'vendor/' + f }));
-startApp({ key: 'lrcpeek', name: 'Lrcpeek', version: '1.0.0', T,
+startApp({ key: 'lrcpeek', name: 'Lrcpeek', version: '1.0.0', storeId: '9P3HPHKDSGW5', live: false, T,
   async parse(list, { t, fmtDate }) {
     const d = await parse(list, { sql }); if (!d) return null;
     const lists = [t('lists'), t('listsSub'), (c) => c.zipSave('Lightroom collections.zip', d.inColl.map(([name]) => [name + '.txt', d.photos.filter((p) => p.collections.includes(name)).map((p) => p.path).join('\r\n') + '\r\n'])), true];

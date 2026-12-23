@@ -6,7 +6,7 @@ const T = {
   ja: { drop: 'Joplin の書き出し（.jex）をここにドラッグ', sub: 'Joplin がなくても JEX の書き出しを開き、ノートをノートブック・タグ・添付つきで読んで検索し、Markdown・Web ページ・Word で保存できます。', hint: 'Joplin：ファイル › すべてをエクスポート › JEX（またはノートブックを右クリック › エクスポート）。', tag: 'JEX の中の添付ファイルはノートといっしょに表示・保存します。', notes: 'ノート', notebooks: 'ノートブック', tags: 'タグ', atts: '添付', todos: 'ToDo', perMonth: '月ごとの作成数', created: '作成', updated: '更新', notebook: 'ノートブック', tag: 'タグ', source: '元の URL', title: 'タイトル', done: '完了',
     freeNote: '無料版では、すべてのノートを読んで検索し、1 つずつ保存できます。完全版では、すべてのノートを添付ごと、ノートブックのフォルダーに分けてまとめて保存できます。', proTitle: 'Jexpeek 完全版', proBody: 'Joplin のすべてのノートを、ノートブックのフォルダーに分けた Markdown（Obsidian でそのまま使えます）・Web ページ・1 つの Word でまとめて、一覧を Excel 用に保存できます。' },
 };
-startApp({ key: 'jexpeek', name: 'Jexpeek', version: '1.0.0', T,
+startApp({ key: 'jexpeek', name: 'Jexpeek', version: '1.0.0', storeId: '9NNR3C4C3FMM', live: false, T,
   async parse(list, { t, fmtDate }) {
     const d = await parse(list); if (!d) return null;
     return { title: `${d.notes.length} ${t('notes').toLowerCase()}`, sections: [

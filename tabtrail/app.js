@@ -8,7 +8,7 @@ const T = {
 };
 let SQLp = null;
 const sql = () => (SQLp ||= window.initSqlJs({ locateFile: (f) => 'vendor/' + f }));
-startApp({ key: 'tabtrail', name: 'Tabtrail', version: '1.0.0', T,
+startApp({ key: 'tabtrail', name: 'Tabtrail', version: '1.0.0', storeId: '9NNT6T9MF0R4', live: false, T,
   async parse(list, { t, fmtDate, fmtSize }) {
     const d = await parse(list, { sql }); if (!d) return null;
     return { title: `${d.visits.length} ${t('visits').toLowerCase()}`, sections: [

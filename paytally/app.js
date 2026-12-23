@@ -9,7 +9,7 @@ const T = {
     freeNote: '無料版では、すべてのグラフと取引を見られ、一度に 100 件まで保存できます。完全版では、すべての保存、Excel のブック、確定申告用の年ごとのまとめが使えます。',
     proTitle: 'Paytally 完全版', proBody: 'すべての取引を CSV や Excel のブックで、受け取り・支払い・手数料の年ごとのまとめを確定申告用に保存できます。' },
 };
-startApp({ key: 'paytally', name: 'Paytally', version: '1.0.0', T, free: { rows: 100 },
+startApp({ key: 'paytally', name: 'Paytally', version: '1.0.0', storeId: '9N304NM2M4WS', live: false, T, free: { rows: 100 },
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null; const c = d.main; const m = (v) => fmtMoney(v, c);
     const okSet = new Set(d.ok);

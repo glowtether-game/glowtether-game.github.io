@@ -8,7 +8,7 @@ const T = {
     freeNote: '無料版では、すべての合計と一覧を見られ、一度に 100 件まで保存できます。完全版では、すべての保存と Excel のブックが使えます。',
     proTitle: 'Playtally 完全版', proBody: 'Google Play のすべての購入を、アプリ・価格・支払い方法つきで CSV や Excel のブックに保存できます。' },
 };
-startApp({ key: 'playtally', name: 'Playtally', version: '1.0.0', T, free: { rows: 100 },
+startApp({ key: 'playtally', name: 'Playtally', version: '1.0.0', storeId: '9PC1966JS31J', live: false, T, free: { rows: 100 },
   async parse(list, { t }) {
     const d = await parse(list); if (!d) return null; const c = d.main; const m = (v) => fmtMoney(v, c);
     return { title: `${d.rows.length}`, sections: [

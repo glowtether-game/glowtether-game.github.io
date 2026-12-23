@@ -8,7 +8,7 @@ const T = {
 };
 const ENCS = ['', 'utf-8', 'windows-1252', 'shift_jis', 'gbk', 'big5', 'euc-kr', 'windows-1250', 'windows-1251', 'ibm866', 'ibm437', 'ibm850'];
 let last = null; let enc = '';
-startApp({ key: 'dbfpeek', name: 'Dbfpeek', version: '1.0.0', T,
+startApp({ key: 'dbfpeek', name: 'Dbfpeek', version: '1.0.0', storeId: '9NCB1W9563D5', live: false, T,
   async parse(list, { t, el, rerender }) {
     last = list; const ts = await parse(list, { encoding: enc || null }); if (!ts) return null;
     const pick = () => el('label', { class: 'small' }, t('reopen') + ' ', el('select', { class: 'dv-in', onchange: async (e) => { enc = e.target.value; window.__dbfpeek.open(last); } }, ...ENCS.map((x) => el('option', { value: x, selected: x === enc }, x || '—'))));

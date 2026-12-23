@@ -7,7 +7,7 @@ const T = {
     freeNote: '無料版では、すべてを検索し、表を 100 行まで保存できます。完全版では、履歴全体とすべてのブックマークを、ブックマークのファイルも含めて保存できます。', proTitle: 'Foxtrail 完全版', proBody: 'Firefox の履歴全体とすべてのブックマークを CSV・Excel・フォルダーつきのブックマークのファイルで保存できます。' },
 };
 let SQLp = null; const sql = () => (SQLp ||= window.initSqlJs({ locateFile: (f) => 'vendor/' + f }));
-startApp({ key: 'foxtrail', name: 'Foxtrail', version: '1.0.0', T,
+startApp({ key: 'foxtrail', name: 'Foxtrail', version: '1.0.0', storeId: '9PLC1XWF80L5', live: false, T,
   async parse(list, { t, fmtDate }) {
     const d = await parse(list, { sql }); if (!d) return null;
     const bm = [t('bmHtml'), t('bmHtmlSub'), (c) => c.save('Firefox bookmarks.html', bookmarksHtml(d.bookmarks), 'text/html'), true];
