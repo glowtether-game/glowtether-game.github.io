@@ -1,0 +1,49 @@
+{
+ "id": "./",
+ "name": "Lrcpeek",
+ "short_name": "Lrcpeek",
+ "description": "Look inside a Lightroom Classic catalog without Lightroom: every photo with folder, date, rating, flag, camera, lens, keywords and collections, plus gear statistics and file lists. Runs on your PC; nothing is uploaded.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f6f7f9",
+ "theme_color": "#f6f7f9",
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "photo & video",
+  "utilities",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "./",
+   "accept": {
+    "application/vnd.sqlite3": [
+     ".lrcat"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ }
+}

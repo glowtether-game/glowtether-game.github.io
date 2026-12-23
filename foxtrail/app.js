@@ -1,0 +1,20 @@
+import { startApp } from './vendor/engine.js';
+import { parse, bookmarksHtml } from './src/parse.js';
+const T = {
+  en: { drop: 'Drop Firefox places.sqlite here', sub: 'Open the history and bookmarks of Firefox (or Waterfox, LibreWolf, Floorp, Zen) from places.sqlite – also from an old PC or backup – search every visit and save it for Excel or as a bookmarks file.', hint: 'Close Firefox first. The file is in %APPDATA%\\Mozilla\\Firefox\\Profiles\\<profile>\\places.sqlite (about:support › Profile folder › Open).', tag: 'The file is only read; Firefox is not changed.', visits: 'Visits', pages: 'Pages', bms: 'Bookmarks', sites: 'Top sites', folders: 'Bookmark folders', perDay: 'Visits per day (last 60 days)', hours: 'By hour of day', when: 'When', title: 'Title', url: 'Address', how: 'How', count: 'Visits', typed: 'Typed', last: 'Last visit', folder: 'Folder', added: 'Added', span: 'From – to', bmHtml: 'Bookmarks file with folders (.html)', bmHtmlSub: 'Import into Chrome, Edge, Firefox or any browser',
+    freeNote: 'Free version: search everything and save up to 100 rows of a table. The full version saves the whole history and every bookmark, including the bookmarks file.', proTitle: 'Foxtrail full version', proBody: 'Save the whole Firefox history and every bookmark as CSV, Excel or a bookmarks file with folders.' },
+  ja: { drop: 'Firefox の places.sqlite をここにドラッグ', sub: 'Firefox（Waterfox・LibreWolf・Floorp・Zen も）の履歴とブックマークを places.sqlite から開き（古い PC やバックアップのものも）、すべての訪問を検索して Excel 用やブックマークのファイルで保存できます。', hint: '先に Firefox を閉じてください。ファイルの場所：%APPDATA%\\Mozilla\\Firefox\\Profiles\\<プロファイル>\\places.sqlite（about:support › プロファイルフォルダー › 開く）。', tag: 'ファイルは読むだけで、Firefox は何も変えません。', visits: '訪問', pages: 'ページ', bms: 'ブックマーク', sites: 'よく見たサイト', folders: 'ブックマークのフォルダー', perDay: '日ごとの訪問（最近 60 日）', hours: '時間帯ごと', when: '日時', title: 'タイトル', url: 'アドレス', how: '開き方', count: '訪問数', typed: '入力', last: '最後の訪問', folder: 'フォルダー', added: '追加日', span: '期間', bmHtml: 'フォルダーつきのブックマークのファイル（.html）', bmHtmlSub: 'Chrome・Edge・Firefox などに取り込めます',
+    freeNote: '無料版では、すべてを検索し、表を 100 行まで保存できます。完全版では、履歴全体とすべてのブックマークを、ブックマークのファイルも含めて保存できます。', proTitle: 'Foxtrail 完全版', proBody: 'Firefox の履歴全体とすべてのブックマークを CSV・Excel・フォルダーつきのブックマークのファイルで保存できます。' },
+};
+let SQLp = null; const sql = () => (SQLp ||= window.initSqlJs({ locateFile: (f) => 'vendor/' + f }));
+startApp({ key: 'foxtrail', name: 'Foxtrail', version: '1.0.0', T,
+  async parse(list, { t, fmtDate }) {
+    const d = await parse(list, { sql }); if (!d) return null;
+    const bm = [t('bmHtml'), t('bmHtmlSub'), (c) => c.save('Firefox bookmarks.html', bookmarksHtml(d.bookmarks), 'text/html'), true];
+    return { title: `${d.visits.length} ${t('visits').toLowerCase()} · ${d.bookmarks.length} ${t('bms').toLowerCase()}`, sections: [
+      { kind: 'overview', title: t('overview'), tiles: [[t('visits'), d.visits.length], [t('pages'), d.pages.length], [t('bms'), d.bookmarks.length], [t('span'), d.first ? `${fmtDate(d.first, false)} – ${fmtDate(d.last, false)}` : '']], charts: [{ title: t('perDay'), data: d.perDay.map(([k, v]) => [k.slice(5), v]) }, { title: t('hours'), data: d.hours }], lists: [{ title: t('sites'), rows: d.sites }, { title: t('folders'), rows: d.folders }] },
+      { kind: 'table', title: t('visits'), cols: [{ k: 'time', label: t('when') }, { k: 'title', label: t('title'), wrap: true }, { k: 'url', label: t('url') }, { k: 'how', label: t('how') }], rows: d.visits },
+      { kind: 'table', title: t('pages'), cols: [{ k: 'title', label: t('title'), wrap: true }, { k: 'url', label: t('url') }, { k: 'n', label: t('count'), num: true }, { k: 'typed', label: t('typed'), num: true }, { k: 'last', label: t('last') }], rows: d.pages },
+      d.bookmarks.length && { kind: 'table', title: t('bms'), cols: [{ k: 'folder', label: t('folder') }, { k: 'title', label: t('title'), wrap: true }, { k: 'url', label: t('url') }, { k: 'added', label: t('added'), time: false }], rows: d.bookmarks, actions: [bm] },
+    ].filter(Boolean) };
+  } });

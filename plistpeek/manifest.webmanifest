@@ -1,0 +1,54 @@
+{
+ "id": "./",
+ "name": "Plistpeek",
+ "short_name": "Plistpeek",
+ "description": "Read Apple property lists on Windows – binary or XML, including NSKeyedArchiver files – as a searchable tree, open data stored inside, and convert them to XML or JSON. Runs on your PC; nothing is uploaded.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f6f7f9",
+ "theme_color": "#f6f7f9",
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "developer tools",
+  "utilities",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "./",
+   "accept": {
+    "application/x-plist": [
+     ".plist",
+     ".bplist"
+    ],
+    "application/xml": [
+     ".webloc",
+     ".mobileconfig"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "./",
+ "name": "Statpeek",
+ "short_name": "Statpeek",
+ "description": "Open SPSS (.sav, .zsav) and Stata (.dta) data files without SPSS or Stata: every case with value labels, a summary of each variable, and CSV or Excel export. Runs on your PC; nothing is uploaded.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f6f7f9",
+ "theme_color": "#f6f7f9",
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "education",
+  "business",
+  "utilities"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "./",
+   "accept": {
+    "application/x-spss-sav": [
+     ".sav",
+     ".zsav"
+    ],
+    "application/x-stata-dta": [
+     ".dta"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ }
+}
