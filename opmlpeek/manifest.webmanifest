@@ -1,0 +1,68 @@
+{
+ "id": "./",
+ "name": "Opmlpeek",
+ "short_name": "Opmlpeek",
+ "description": "See what is in an OPML file, merge several, remove duplicate feeds, and turn YouTube subscriptions into RSS feeds. Runs on your PC; nothing is uploaded.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f6f7f9",
+ "theme_color": "#f6f7f9",
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "utilities",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "./",
+   "accept": {
+    "application/x-opmlpeek": [
+     ".opml"
+    ],
+    "text/xml": [
+     ".xml"
+    ],
+    "text/csv": [
+     ".csv"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ },
+ "screenshots": [
+  {
+   "src": "screenshots/1.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide"
+  },
+  {
+   "src": "screenshots/2.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide"
+  }
+ ]
+}

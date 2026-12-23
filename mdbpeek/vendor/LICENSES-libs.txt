@@ -1,0 +1,5 @@
+mdb-reader (MIT) - Copyright Andreas Paetzold
+buffer (MIT) - Copyright Feross Aboukhadijeh and contributors
+hyparquet, hyparquet-compressors (MIT) - Copyright Kenny Daniel
+fzstd (MIT) - Copyright Arjun Barrett
+Each is distributed under the MIT License: permission is granted, free of charge, to use, copy, modify, merge, publish, distribute, sublicense and/or sell copies, provided the copyright notice and this permission notice are included. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

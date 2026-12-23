@@ -1,0 +1,23 @@
+// Tumblr blog export (.zip): posts/html/<id>.html (also inside posts.zip) and media/<id>….jpg|png|gif|mp4.
+import { bytesOf, textOf, expand, base, ext, parseXml, all, first, text as nt, toHtml, parseDate, ymdhm } from '../vendor/util.js';
+import { overview, filesSec, asFile, htmlMd, safeHtml, months, front, top, typeOf } from '../vendor/kit.js';
+export const tDate = (s) => { const m = String(s).replace(/(\d+)(st|nd|rd|th)/i, '$1').match(/([A-Za-z]+)\s+(\d+),?\s+(\d{4})\s*(?:(\d+):(\d\d)\s*([ap]m)?)?/i); if (!m) return parseDate(s); let h = +(m[4] || 0); if (/pm/i.test(m[6] || '') && h < 12) h += 12; if (/am/i.test(m[6] || '') && h === 12) h = 0; const mo = 'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m[1].slice(0, 3).toLowerCase()) / 3; return mo < 0 ? null : new Date(+m[3], mo, +m[2], h, +(m[5] || 0)); };
+export async function build(list, L) {
+  const fs = await expand(list, (p) => !/(^|\/)\.|posts_index\.html$|style\.css$/i.test(p)); const media = new Map(), posts = [], mfiles = [];
+  for (const { path, file } of fs) if (!/^(html?|json|css|txt|zip)$/.test(ext(path))) { const n = base(path); const f = { name: 'media/' + n, size: file.size, type: typeOf(n), get: () => bytesOf(file), file }; mfiles.push(f); const id = (n.match(/^(\d{6,})/) || [])[1]; if (id) { if (!media.has(id)) media.set(id, []); media.get(id).push(f); } }
+  for (const { path, file } of fs) {
+    if (!/\.html?$/i.test(path)) continue; const id = (base(path).match(/^(\d{6,})\.html?$/i) || [])[1]; if (!id) continue; const doc = parseXml(await textOf(file), { html: true }); const body = first(doc, 'body') || doc;
+    const foot = all(body, 'div').find((d) => d.attrs.id === 'footer') || all(body, 'footer')[0]; const ts = foot && all(foot, 'span').find((s) => s.attrs.id === 'timestamp'); const tags = all(foot || body, 'span').filter((s) => /\btag\b/.test(s.attrs.class || '')).map((s) => nt(s).replace(/^#/, '').trim()).filter(Boolean);
+    const cut = (n) => { n.kids = n.kids.filter((k) => k !== foot); n.kids.forEach((k) => typeof k !== 'string' && cut(k)); }; if (foot) cut(body); const h1 = first(body, 'h1'); const title = h1 ? nt(h1).trim() : ''; if (h1) { const rm = (n) => { n.kids = n.kids.filter((k) => k !== h1); n.kids.forEach((k) => typeof k !== 'string' && rm(k)); }; rm(body); }
+    const ms = media.get(id) || []; const images = []; for (const f of ms) if (/^image\//.test(f.type)) images.push(asFile(base(f.name), await bytesOf(f.file)));
+    const html = safeHtml(body.kids.map(toHtml).join('').replace(/<img[^>]+src="(?!https?:|data:)[^"]*"[^>]*>/g, '')); const md = htmlMd(html); const when = tDate(ts ? nt(ts) : ''); const reblog = all(body, 'a').some((a) => /tumblr_blog/.test(a.attrs.class || ''));
+    posts.push({ id, title: title || md.replace(/[#*>_`]|!?\[|\]\([^)]*\)/g, '').trim().split('\n')[0].slice(0, 80) || (images.length ? L('Photo', '写真') : id), when, tags, html, md, images, ms, reblog, file: `${when ? ymdhm(when).slice(0, 10) + ' ' : ''}${title || id}`, sub: [ymdhm(when), reblog && L('Reblog', 'リブログ'), tags.slice(0, 4).map((t) => '#' + t).join(' ')].filter(Boolean).join(' · '), meta: tags.length ? [[L('Tags', 'タグ'), tags.join(', ')]] : [] });
+  }
+  if (!posts.length) return null; posts.sort((a, b) => (b.when || 0) - (a.when || 0));
+  const all2 = async () => { const o = posts.map((p) => [`posts/${p.when ? ymdhm(p.when).slice(0, 10) + '-' : ''}${p.id}.md`, front({ title: p.title, date: p.when?.toISOString(), tags: p.tags }) + p.md + p.ms.map((m) => `\n\n${/^image/.test(m.type) ? '!' : ''}[](../${m.name})`).join('') + '\n']); for (const f of mfiles) o.push([f.name, await bytesOf(f.file)]); return o; };
+  return { title: `${posts.length} ${L('posts', '件の投稿')}`, posts, all2, sections: [
+    { kind: 'items', title: L('Posts', '投稿'), items: posts, listCols: [[L('Date', '日付'), (p) => ymdhm(p.when)], [L('Title', 'タイトル'), (p) => p.title], [L('Tags', 'タグ'), (p) => p.tags.join(', ')], [L('Reblog', 'リブログ'), (p) => (p.reblog ? 1 : 0)]], actions: [[L('Whole blog as Markdown with media (.zip)', 'ブログ全体を画像つきの Markdown で（.zip）'), '', async (c) => c.zipSave('Tumblr blog.zip', await all2()), true]] },
+    filesSec(L('Media', '画像・動画'), mfiles),
+    overview(L('Overview', 'まとめ'), [[L('Posts', '投稿'), posts.length], [L('Your own posts', '自分の投稿'), posts.filter((p) => !p.reblog).length], [L('Reblogs', 'リブログ'), posts.filter((p) => p.reblog).length], [L('Pictures and videos', '画像・動画'), mfiles.length], [L('Tags', 'タグ'), new Set(posts.flatMap((p) => p.tags)).size]], [{ title: L('Posts by month', '月ごとの投稿'), data: months(posts, (p) => p.when) }], [{ title: L('Tags', 'タグ'), rows: top(posts.flatMap((p) => p.tags), (t) => t, () => 1, 20) }]),
+  ] };
+}
