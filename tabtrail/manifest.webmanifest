@@ -1,0 +1,53 @@
+{
+ "id": "./",
+ "name": "Tabtrail",
+ "short_name": "Tabtrail",
+ "description": "Open the History file of Chrome, Edge, Brave, Vivaldi or Opera, or a Google Takeout, search every visit, see top sites and save the history for Excel. Runs on your PC; nothing is uploaded.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f6f7f9",
+ "theme_color": "#f6f7f9",
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "utilities",
+  "productivity",
+  "developer tools"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "./",
+   "accept": {
+    "application/json": [
+     ".json"
+    ],
+    "application/vnd.sqlite3": [
+     ".sqlite",
+     ".db"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ }
+}

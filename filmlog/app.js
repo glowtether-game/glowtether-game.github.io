@@ -1,0 +1,23 @@
+import { startApp } from './vendor/engine.js';
+import { parse, letterboxdCsv } from './src/parse.js';
+import { ymd } from './vendor/util.js';
+const T = {
+  en: { drop: 'Drop your Letterboxd export (.zip) or IMDb ratings (.csv) here', sub: 'See every film you logged, rated and reviewed, year by year, and move your ratings between IMDb and Letterboxd.', hint: 'Letterboxd: Settings › Data › Export your data. IMDb: Your ratings › ⋯ › Export.', tag: 'Reads the Letterboxd export zip (or its CSV files) and IMDb ratings and watchlist CSV files.', films: 'films', logged: 'Diary entries', rated: 'Rated', reviewsN: 'Reviews', watchlist: 'In watchlist', perYear: 'Films watched by year', decades: 'Films by decade of release', ratings: 'Your ratings (out of 5)', genres: 'Top genres (IMDb)', directors: 'Top directors (IMDb)', filmsTab: 'Films', diaryTab: 'Diary', reviewsTab: 'Reviews', cTitle: 'Film', cYear: 'Year', cRating: 'Rating', cWatched: 'Last watched', cGenres: 'Genres', cDir: 'Director', cRun: 'Minutes', cFrom: 'From', cDate: 'Watched', cRe: 'Rewatch', cTags: 'Tags', lbCsv: 'Ratings as a Letterboxd import file (.csv)', lbCsvSub: 'Move IMDb ratings to Letterboxd',
+    freeNote: 'Free version: every statistic and list, saving up to 100 films at a time. The full version saves everything, the Excel workbook and a Letterboxd import file made from your IMDb ratings.',
+    proTitle: 'Filmlog full version', proBody: 'Save every film, diary entry and review as CSV or Excel, and turn IMDb ratings into a file Letterboxd can import.' },
+  ja: { drop: 'Letterboxd の書き出し（.zip）か IMDb の評価（.csv）をここにドラッグ', sub: '記録・評価・レビューした映画を年ごとに見て、IMDb と Letterboxd の間で評価を移せます。', hint: 'Letterboxd：Settings › Data › Export your data。IMDb：Your ratings › ⋯ › Export。', tag: 'Letterboxd の書き出しの zip（または中の CSV）と、IMDb の評価・ウォッチリストの CSV に対応しています。', films: '本', logged: '日記の記録', rated: '評価した映画', reviewsN: 'レビュー', watchlist: 'ウォッチリスト', perYear: '年ごとに見た本数', decades: '公開年代ごとの本数', ratings: 'あなたの評価（5 点満点）', genres: '多いジャンル（IMDb）', directors: '多い監督（IMDb）', filmsTab: '映画', diaryTab: '日記', reviewsTab: 'レビュー', cTitle: '作品', cYear: '年', cRating: '評価', cWatched: '最後に見た日', cGenres: 'ジャンル', cDir: '監督', cRun: '分', cFrom: '書き出し元', cDate: '見た日', cRe: '再見', cTags: 'タグ', lbCsv: '評価を Letterboxd の取り込み形式で（.csv）', lbCsvSub: 'IMDb の評価を Letterboxd へ',
+    freeNote: '無料版では、すべての集計と一覧を見られ、一度に 100 本まで保存できます。完全版では、すべての保存、Excel のブック、IMDb の評価から作る Letterboxd 取り込み用のファイルが使えます。',
+    proTitle: 'Filmlog 完全版', proBody: 'すべての映画・日記・レビューを CSV や Excel で保存し、IMDb の評価を Letterboxd が取り込めるファイルにできます。' },
+};
+startApp({ key: 'filmlog', name: 'Filmlog', version: '1.0.0', T, free: { rows: 100 },
+  async parse(list, { t }) {
+    const d = await parse(list); if (!d) return null;
+    return { title: `${d.films.length} ${t('films')}`, sections: [
+      { kind: 'overview', title: t('overview'), tiles: [[t('films'), d.films.length], [t('logged'), d.diary.length], [t('rated'), d.films.filter((f) => f.rating).length], [t('reviewsN'), d.reviews.length], [t('watchlist'), d.watchlist]],
+        charts: [{ title: t('perYear'), data: d.perYear }, { title: t('ratings'), data: d.ratings }, { title: t('decades'), data: d.decades }], lists: [d.genres.length ? { title: t('genres'), rows: d.genres } : null, d.directors.length ? { title: t('directors'), rows: d.directors } : null].filter(Boolean) },
+      { kind: 'table', title: t('filmsTab'), cols: [{ k: 'title', label: t('cTitle') }, { k: 'year', label: t('cYear') }, { k: 'rating', label: t('cRating'), num: true }, { k: 'watched', label: t('cWatched'), time: false }, { k: 'g', label: t('cGenres') }, { k: 'dir', label: t('cDir') }, { k: 'runtime', label: t('cRun'), num: true }, { k: 'src', label: t('cFrom') }],
+        rows: d.films.map((f) => ({ ...f, g: f.genres.join(', '), dir: f.directors.join(', '), runtime: f.runtime || '' })), actions: [[t('lbCsv'), t('lbCsvSub'), (c) => c.save(`Letterboxd import ${ymd(new Date())}.csv`, letterboxdCsv(d.films)), true]] },
+      d.diary.length ? { kind: 'table', title: t('diaryTab'), cols: [{ k: 'date', label: t('cDate'), time: false }, { k: 'title', label: t('cTitle') }, { k: 'year', label: t('cYear') }, { k: 'rating', label: t('cRating'), num: true }, { k: 're', label: t('cRe') }, { k: 'tags', label: t('cTags') }], rows: d.diary.map((x) => ({ ...x, re: x.rewatch ? '↻' : '' })) } : null,
+      d.reviews.length ? { kind: 'items', title: t('reviewsTab'), items: d.reviews.map((r) => ({ title: `${r.title} (${r.year || ''})`, sub: `${r.date ? ymd(r.date) : ''} · ${r.rating ?? ''}★`, text: r.text, meta: [[t('cDate'), r.date ? ymd(r.date) : '—'], [t('cRating'), r.rating ?? '—']] })) } : null,
+    ] };
+  } });

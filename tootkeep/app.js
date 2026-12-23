@@ -1,0 +1,19 @@
+import { startApp } from './vendor/engine.js';
+import { parse } from './src/parse.js';
+const T = {
+  en: { drop: 'Drop your Mastodon archive (.zip or .tar.gz) here', sub: 'Read every post from your Mastodon archive with its pictures, search them, see your hashtags and keep them as web pages, Markdown or a table.', hint: 'Mastodon on the web: Preferences › Import and export › Request your archive. Download it when the email arrives (once a week).', tag: 'Works with archives from any Mastodon server, and from servers that use the same format.', posts: 'Posts', replies: 'Replies', boosts: 'Boosts', likes: 'Likes', bookmarks: 'Bookmarks', media: 'With pictures', perMonth: 'Posts by month', tags: 'Your hashtags', vis: 'Who could see them', when: 'When', text: 'Text', link: 'Link', cw: 'Content warning', all: 'All posts', liked: 'Liked and bookmarked',
+    freeNote: 'Free version: read and search every post, save one at a time and up to 100 rows of a table. The full version saves every post at once with its pictures.', proTitle: 'Tootkeep full version', proBody: 'Save every post at once as web pages or Markdown with its pictures, and every post, like and bookmark as a table for Excel.' },
+  ja: { drop: 'Mastodon のアーカイブ（.zip か .tar.gz）をここにドラッグ', sub: 'Mastodon のアーカイブのすべての投稿を画像つきで読み、検索し、ハッシュタグを見て、Web ページ・Markdown・表で残せます。', hint: 'Web 版 Mastodon：ユーザー設定 › インポートとエクスポート › アーカイブをリクエスト。メールが届いたらダウンロードします（週に 1 回まで）。', tag: 'どの Mastodon サーバーのアーカイブにも、同じ形式のサーバーのものにも対応しています。', posts: '投稿', replies: '返信', boosts: 'ブースト', likes: 'お気に入り', bookmarks: 'ブックマーク', media: '画像つき', perMonth: '月ごとの投稿', tags: 'よく使ったハッシュタグ', vis: '公開範囲', when: '日時', text: '本文', link: 'リンク', cw: '閲覧注意', all: 'すべての投稿', liked: 'お気に入りとブックマーク',
+    freeNote: '無料版では、すべての投稿を読んで検索し、1 つずつ、表を 100 行まで保存できます。完全版では、すべての投稿を画像ごとまとめて保存できます。', proTitle: 'Tootkeep 完全版', proBody: 'すべての投稿を画像つきの Web ページや Markdown でまとめて、すべての投稿・お気に入り・ブックマークを Excel 用の表で保存できます。' },
+};
+startApp({ key: 'tootkeep', name: 'Tootkeep', version: '1.0.0', T,
+  async parse(list, { t }) {
+    const d = await parse(list); if (!d) return null;
+    const stamp = (x) => (x ? x.toISOString().slice(0, 16).replace('T', ' ') : '');
+    return { title: d.actor ? `@${d.actor.handle}` : `${d.posts.length} ${t('posts').toLowerCase()}`, sections: [
+      { kind: 'items', title: t('posts'), items: d.posts.map((p) => ({ title: (p.cw ? '⚠ ' + p.cw + ' · ' : '') + (p.text.split('\n')[0].slice(0, 80) || '(' + t('media') + ')'), sub: stamp(p.time) + (p.reply ? ' · ↩' : ''), meta: [[t('when'), stamp(p.time)], [t('vis'), p.to], [t('link'), p.url]].concat(p.cw ? [[t('cw'), p.cw]] : []), html: p.html + p.images.filter((i) => i.alt).map((i) => `<p><i>${i.alt.replace(/</g, '&lt;')}</i></p>`).join(''), images: p.images.filter((i) => i.data), file: stamp(p.time).replace(/[: ]/g, '-') })), listCols: [[t('when'), (it) => it.sub], [t('text'), (it) => it.title]] },
+      { kind: 'overview', title: t('overview'), tiles: [[t('posts'), d.posts.length - d.replies], [t('replies'), d.replies], [t('boosts'), d.boosts], [t('media'), d.withMedia], [t('likes'), d.likes.length], [t('bookmarks'), d.bookmarks.length]], charts: [{ title: t('perMonth'), data: d.perMonth.map(([k, v]) => [k.slice(2), v]) }], lists: [{ title: t('tags'), rows: d.tags }, { title: t('vis'), rows: d.vis }] },
+      { kind: 'table', title: t('all'), cols: [{ k: 'time', label: t('when') }, { k: 'to', label: t('vis') }, { k: 'text', label: t('text'), wrap: true }, { k: 'url', label: t('link') }], rows: d.posts },
+      (d.likes.length || d.bookmarks.length) && { kind: 'table', title: t('liked'), cols: [{ k: 'kind', label: t('vis') }, { k: 'url', label: t('link') }], rows: [...d.likes.map((u) => ({ kind: t('likes'), url: u })), ...d.bookmarks.map((u) => ({ kind: t('bookmarks'), url: u }))] },
+    ].filter(Boolean) };
+  } });

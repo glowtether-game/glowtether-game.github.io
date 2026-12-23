@@ -1,0 +1,56 @@
+{
+ "id": "./",
+ "name": "Tootkeep",
+ "short_name": "Tootkeep",
+ "description": "Read every post in your Mastodon archive with its pictures, search them, see your hashtags and save them as web pages, Markdown or a table. Runs on your PC; nothing is uploaded.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f6f7f9",
+ "theme_color": "#f6f7f9",
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "social",
+  "utilities",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "./",
+   "accept": {
+    "application/zip": [
+     ".zip"
+    ],
+    "application/gzip": [
+     ".gz",
+     ".tgz"
+    ],
+    "application/json": [
+     ".json"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ }
+}
